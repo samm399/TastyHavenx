@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tasty Haven | Home</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+body {
+    margin: 0;
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)),
+        url("https://images.unsplash.com/photo-1776091215662-091cff6d9cb7?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+header {
+    width: 90%;
+    margin: 15px auto;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 5%;
+    z-index: 10;
+    background: rgba(10, 5, 2, .88);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ff961c;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff961c;
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.order-btn {
+    background: transparent;
+    color: #b95eaa;
+    border: 2px solid #a75499;
+    padding: 13px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s ease;
+}
+
+.order-btn:hover {
+    background: #a551a1;
+    color: #111;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(229, 196, 107, 0.25);
+}
+
+.signup-btn {
+    border-color: #b354b3;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 150px 6% 130px;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(15,5,1,.78) 0%,
+        rgba(15,5,1,.55) 48%,
+        rgba(15,5,1,.20) 100%
+    ),
+    url("https://images.unsplash.com/photo-1776091215662-091cff6d9cb7?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    isolation: isolate;
+}
+
+/* WOODEN COUNTER */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 105px;
+    background:
+    linear-gradient(
+        180deg,
+        rgba(0,0,0,.1),
+        rgba(0,0,0,.15)
+    ),
+    repeating-linear-gradient(
+        0deg,
+        #54250f 0px,
+        #8c421b 12px,
+        #5c2b12 25px,
+        #a35422 38px
+    );
+    border-top: 5px solid #a75a26;
+    z-index: 1;
+}
+
+/* HERO TEXT */
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 3;
+}
+
+.small-text {
+    color: white;
+    font-family: cursive;
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.hero h1 {
+    font-size: 75px;
+    line-height: 1.05;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #ff9518;
+}
+
+.tagline {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #eee2d7;
+    margin-bottom: 30px;
+    max-width: 580px;
+}
+
+/* BUTTON */
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.menu-btn {
+    background: linear-gradient(90deg, #ff7800, #ff9d16);
+    color: white;
+    text-decoration: none;
+    padding: 19px 32px;
+    border-radius: 40px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.menu-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(255,120,0,.3);
+}
+
+.about-btn {
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 17px 25px;
+    border-radius: 40px;
+}
+
+.join-rider-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    color: #ff961c;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #ff961c;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.join-rider-btn:hover {
+    background: #ff961c;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.bottom-text {
+    margin-top: 45px;
+    color: #e5c5a8;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* FOOD SLIDESHOW FRAME */
+
+.food-animation {
+    position: absolute;
+    right: 6%;
+    top: 48%;
+    transform: translateY(-50%);
+    width: 37%;
+    max-width: 580px;
+    height: 390px;
+    z-index: 3;
+    display: block;
+    overflow: hidden;
+    border: 6px solid #ff9415;
+    border-radius: 45px;
+    text-decoration: none;
+    background: #100600;
+    box-shadow: 0 15px 40px rgba(0,0,0,.5);
+}
+
+
+.food-circle {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 50px auto;
+    transform-style: preserve-3d;
+    animation: foodSpin 18s linear infinite;
+}
+
+.food-item {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: 50%;
+    left: 50%;
+    margin-left: -65px;
+    margin-top: -65px;
+    border-radius: 20px;
+    overflow: hidden;
+    transform:
+        rotateY(calc(var(--i) * 72deg))
+        translateZ(190px);
+}
+
+.food-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+}
+
+@keyframes foodSpin {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* DECORATIVE VEGETABLES */
+
+.decoration {
+    position: absolute;
+    z-index: 2;
+    font-size: 55px;
+    pointer-events: none;
+}
+
+.tomato {
+    top: 18%;
+    left: 39%;
+}
+
+.leaf {
+    top: 55%;
+    left: 2%;
+}
+
+.pepper {
+    top: 15%;
+    right: 2%;
+}
+
+.vegetables {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    font-size: 55px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+
+    header {
+        width: 94%;
+        left: 3%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .food-animation {
+        width: 35%;
+        height: 300px;
+        right: 4%;
+    }
+
+    .hero-content {
+        max-width: 55%;
+    }
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media(max-width: 768px) {
+
+    header {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 94%;
+        margin: 10px auto;
+        padding: 15px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .header-buttons {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .order-btn {
+        display: inline-block;
+        font-size: 10px;
+        padding: 10px 13px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 6% 130px;
+        flex-direction: column;
+        align-items: flex-start;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .small-text {
+        font-size: 27px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .tagline {
+        font-size: 19px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .menu-btn {
+        font-size: 13px;
+        padding: 14px 18px;
+    }
+
+    .about-btn {
+        font-size: 13px;
+        padding: 12px 17px;
+    }
+
+    .food-animation {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        max-width: 430px;
+        height: 260px;
+        margin: 45px auto 0;
+        border-radius: 25px;
+    }
+
+    .food-circle {
+        width: 250px;
+        height: 250px;
+        margin: 5px auto;
+    }
+
+    .food-item {
+        width: 90px;
+        height: 90px;
+        margin-left: -45px;
+        margin-top: -45px;
+        transform:
+            rotateY(calc(var(--i) * 72deg))
+            translateZ(125px);
+    }
+
+    .bottom-text {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .decoration {
+        font-size: 30px;
+    }
+
+    .vegetables {
+        font-size: 35px;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media(max-width: 380px) {
+
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .order-btn {
+        font-size: 9px;
+        padding: 9px 10px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .food-item {
+        animation: none;
+    }
+
+    .food-item:first-child {
+        opacity: 1;
+    }
+}
+
+/* CUSTOMER GOOGLE-STYLE PROFILE */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid rgba(212,175,55,.4);
+    border-radius: 30px;
+    background: rgba(255,255,255,.06);
+    color: white;
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #bd593e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+    color: white;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-label {
+    font-size: 9px;
+    color: #d4af37;
+    letter-spacing: 1px;
+}
+
+.profile-email {
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.user-profile {
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.user-profile:hover {
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+.change-account {
+    color: #d4af37;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.account-menu {
+    display: none;
+    position: absolute;
+    right: 5%;
+    top: 85px;
+    width: 230px;
+    padding: 15px;
+    background: #17100b;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    z-index: 100;
+    box-shadow: 0 8px 25px rgba(0,0,0,.5);
+}
+
+.account-menu button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.account-menu button:hover {
+    opacity: .8;
+}
+
+
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        <span>Tasty</span> Haven
+    </div>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="menu.html">Our Menu</a>
+    <a href="booking.html">Book a Table</a>
+    <a href="track.html">Track Order</a>
+    <a href="about us.html">About Us</a>
+</nav>
+
+<div class="header-buttons">
+
+    <a href="menu.html" class="order-btn">
+        ORDER NOW
+    </a>
+
+    <div class="user-profile" id="userProfile">
+    <div class="profile-avatar" id="profileAvatar">S</div>
+
+    <div class="profile-info">
+        <span class="profile-label">SIGNED IN AS</span>
+        <span class="profile-email" id="profileEmail">Loading...</span>
+        <span class="change-account">＋ Change account</span>
+    </div>
+</div>
+
+<div class="account-menu" id="accountMenu">
+
+    <p style="color:#d4af37;font-size:11px;">YOUR ACCOUNT</p>
+
+    <p id="menuEmail" style="color:white;margin:10px 0;overflow-wrap:anywhere;"></p>
+
+    <button id="changeAccountButton">
+        CHANGE ACCOUNT
+    </button>
+
+    <button id="signOutButton" style="background:#a52222;color:white;">
+        SIGN OUT
+    </button>
+
+</div>
+
+</header>
+
+
+<!-- HOMEPAGE -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-text">
+            Welcome to
+        </div>
+
+        <h1>
+            Tasty <span>Haven</span>
+        </h1>
+
+        <div class="tagline">
+            Where every bite feels like Home
+        </div>
+
+        <p>
+            From jollof rice to grilled chicken, enjoy
+            delicious meals made with love and served
+            with care. Discover unforgettable flavours
+            at Delicious Bites.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="menu.html" class="menu-btn">
+                🍴 Explore Our Menu →
+            </a>
+
+            <a href="about us.html" class="about-btn">
+    Learn More
+</a>
+
+<a href="rider.html" class="join-rider-btn">
+    🚴 Join Our Delivery Team
+</a>
+
+        </div>
+
+        <div class="bottom-text">
+            FRESH FOOD • GREAT TASTE • HAPPY MOMENTS
+        </div>
+
+    </div>
+
+
+    <!-- FOOD SLIDESHOW -->
+
+    <a href="menu.html" class="food-animation">
+
+      
+<div class="food-circle">
+
+    <div class="food-item" style="--i:0">
+        <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=400" alt="Pizza">
+    </div>
+
+    <div class="food-item" style="--i:1">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Burger">
+    </div>
+
+    <div class="food-item" style="--i:2">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400" alt="Grilled food">
+    </div>
+
+    <div class="food-item" style="--i:3">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400" alt="Pizza">
+    </div>
+
+    <div class="food-item" style="--i:4">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400" alt="Healthy food">
+    </div>
+
+</div>
+
+    </a>
+
+
+    <!-- DECORATIONS -->
+
+    <div class="decoration tomato">🍅</div>
+    <div class="decoration leaf">🥬</div>
+    <div class="decoration pepper">🌶️</div>
+
+    <div class="vegetables">
+        🍅 🥬 🧅
+    </div>
+
+</section>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+
+const userProfile = document.getElementById("userProfile");
+const accountMenu = document.getElementById("accountMenu");
+
+let currentUser = null;
+
+
+onAuthStateChanged(auth, (user) => {
+
+    if (!user || !user.emailVerified) {
+
+        window.location.replace("welcome.html");
+
+        return;
+    }
+
+    currentUser = user;
+
+    const email = user.email;
+
+    document.getElementById("profileEmail").textContent = email;
+
+    document.getElementById("menuEmail").textContent = email;
+
+    document.getElementById("profileAvatar").textContent =
+        email.charAt(0).toUpperCase();
+
+});
+
+
+userProfile.addEventListener("click", () => {
+
+    accountMenu.style.display =
+        accountMenu.style.display === "block"
+            ? "none"
+            : "block";
+
+});
+
+
+document.getElementById("changeAccountButton").addEventListener("click", async () => {
+
+    accountMenu.style.display = "none";
+
+    window.location.href = "welcome.html";
+
+});
+
+
+document.getElementById("signOutButton").addEventListener("click", async () => {
+
+    if (!confirm("Are you sure you want to sign out?")) return;
+
+    try {
+
+        await signOut(auth);
+
+        window.location.replace("welcome.html");
+
+    } catch (error) {
+
+        alert("Could not sign out: " + error.message);
+
+    }
+
+});
+
+
+document.addEventListener("click", (event) => {
+
+    if (
+        !userProfile.contains(event.target) &&
+        !accountMenu.contains(event.target)
+    ) {
+
+        accountMenu.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("Tasty Haven app is ready!");
+            })
+            .catch((error) => {
+                console.error("App registration failed:", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Haven | Tracking</title>
+
+    <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    background: #f4f0e8;
+    color: #211f1c;
+}
+
+/* MAIN TRACKING CONTAINER */
+
+.tracking-container {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 35px 25px;
+    background: #faf8f3;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.08);
+    overflow: hidden;
+    animation: pageEnter .8s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* HEADINGS */
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: 500;
+    color: #211f1c;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #777168;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* TRACKING MENU */
+
+.tracking-section {
+    margin-top: 30px;
+    padding: 25px 18px;
+    border-radius: 18px;
+    background: #eeebe3;
+    border: 1px solid #e4ded2;
+}
+
+/* SLIDING SECTIONS */
+
+#trackingMenu,
+#foodOrdersSection,
+#myReservationsSection {
+    animation: sectionSlide .7s ease both;
+}
+
+@keyframes sectionSlide {
+    from {
+        opacity: 0;
+        transform: translateX(55px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* BUTTONS */
+
+button {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 23px;
+    border: none;
+    border-radius: 30px;
+    background: #bd593e;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .35s ease;
+    box-shadow: 0 5px 12px rgba(189,89,62,.16);
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: rgba(255,255,255,.25);
+    transform: skewX(-25deg);
+    transition: .6s;
+}
+
+button:hover::after {
+    left: 140%;
+}
+
+button:hover {
+    background: #9f432e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(189,89,62,.25);
+}
+
+#showFoodOrders,
+#showMyReservations {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 17px;
+    font-size: 15px;
+}
+
+/* BACK BUTTON */
+
+.backToTrackingMenu {
+    background: #25231f;
+    color: #f8f4ec;
+    margin-bottom: 25px;
+    box-shadow: none;
+}
+
+.backToTrackingMenu:hover {
+    background: #454039;
+}
+
+/* FOOD ORDERS */
+
+#foodOrdersSection,
+#myReservationsSection {
+    background: #25231f;
+    color: #f8f4ec;
+    border: 1px solid #39352e;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+#foodOrdersSection h2,
+#myReservationsSection h2 {
+    color: #f3e9d7;
+}
+
+#foodOrdersSection .subtitle,
+#myReservationsSection .subtitle {
+    color: #c5bdb0;
+}
+
+/* DELIVERY PROGRESS */
+
+.progress-section {
+    margin-top: 30px;
+    padding: 22px 12px;
+    border-radius: 15px;
+    background: #302d28;
+}
+
+.progress-track {
+    position: relative;
+    height: 9px;
+    margin: 65px 15px 30px;
+    background: #555047;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #bd593e, #e9a16e);
+    border-radius: 20px;
+    transition: width 2s ease-in-out;
+}
+
+.motorcycle {
+    position: absolute;
+    left: 0%;
+    top: -43px;
+    font-size: 35px;
+    transform: translateX(-50%);
+    transition: left 2s ease-in-out;
+    z-index: 5;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.3));
+}
+
+.motorcycle.waiting {
+    animation: waitingMove 2s ease-in-out infinite alternate;
+}
+
+@keyframes waitingMove {
+    from {
+        transform: translateX(-50%) translateX(0);
+    }
+    to {
+        transform: translateX(-50%) translateX(10px);
+    }
+}
+
+/* DELIVERY STEPS */
+
+.steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    color: #c5bdb0;
+    font-size: 12px;
+}
+
+.step {
+    flex: 1;
+    transition: .3s ease;
+}
+
+.step-number {
+    display: block;
+    width: 27px;
+    height: 27px;
+    line-height: 27px;
+    margin: 0 auto 9px;
+    border-radius: 50%;
+    background: #514c43;
+    color: white;
+    transition: .3s ease;
+}
+
+.step.active .step-number {
+    background: #bd593e;
+    box-shadow: 0 0 12px rgba(189,89,62,.5);
+    animation: stepPulse 1.8s infinite;
+}
+
+.step.active {
+    color: #e9a16e;
+}
+
+@keyframes stepPulse {
+    50% {
+        box-shadow: 0 0 20px rgba(189,89,62,.65);
+    }
+}
+
+/* ORDER RESULTS */
+
+.tracking-result {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #302d28;
+    color: #e9a16e;
+    line-height: 1.8;
+    animation: resultEnter .7s ease both;
+}
+
+@keyframes resultEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME LINK */
+
+.tracking-container a {
+    color: #bd593e !important;
+    transition: .3s ease;
+}
+
+.tracking-container a:hover {
+    color: #8e3928 !important;
+    letter-spacing: 1px;
+}
+
+/* INPUTS */
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d8d0c3;
+    border-radius: 10px;
+    background: #fffdf8;
+    color: #25231f;
+    outline: none;
+}
+
+input:focus {
+    border-color: #bd593e;
+    box-shadow: 0 0 0 3px rgba(189,89,62,.12);
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .tracking-container {
+        padding: 25px 14px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .tracking-section {
+        padding: 20px 12px;
+    }
+
+    .steps {
+        font-size: 10px;
+    }
+
+    .step-number {
+        width: 23px;
+        height: 23px;
+        line-height: 23px;
+    }
+
+    .progress-section {
+        padding: 20px 7px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* INDIVIDUAL ORDER AND RESERVATION CARDS */
+
+.tracking-order-card {
+    background: #ffffff;
+    color: #292722;
+    padding: 24px;
+    margin: 25px 0;
+    border-radius: 18px;
+    border: 1px solid #e8dfd3;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+
+    animation: cardSlideIn 0.6s ease both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tracking-order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tracking-order-card h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #bd593e;
+}
+
+.tracking-order-card p {
+    line-height: 1.8;
+    margin: 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee8df;
+}
+
+.tracking-order-card p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+</style>
+
+<link rel="stylesheet" href="loading.css">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+    <div class="tracking-container">
+
+        <h1>Track Your Order</h1>
+
+        <p class="subtitle">
+            Follow your Tasty Haven food delivery.
+        </p>
+
+        <!-- CUSTOMER TRACKING MENU -->
+<div class="tracking-section" id="trackingMenu">
+
+    <h2>My Tracking Dashboard</h2>
+
+    <button id="showFoodOrders" style="margin-bottom: 15px;">
+    📦 My Food Orders
+</button>
+
+<br>
+
+<button id="showMyReservations">
+    📅 My Table Reservations
+</button>
+
+</div>
+
+        <!-- FOOD ORDER TRACKING -->
+
+        <div class="tracking-section" id="foodOrdersSection" style="display:none;">
+
+    <button class="backToTrackingMenu">
+        ⬅ Back to Tracking Menu
+    </button>
+
+            <h2>Food Delivery Tracking</h2>
+
+            <p class="subtitle">
+    Your orders will appear here automatically.
+</p>
+
+            <div class="progress-section">
+
+                <h2>Delivery Progress</h2>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill" id="progressFill"></div>
+
+                    <div class="motorcycle" id="motorcycle">
+                        🏍️
+                    </div>
+
+                </div>
+
+                <div class="steps">
+
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        Placed
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        Preparing
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        Ready
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        On the Way
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        Delivered
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="trackingResult" class="tracking-result">
+                Enter your Order ID to check your order.
+            </div>
+
+        </div>
+
+
+        <!-- TABLE RESERVATION TRACKING -->
+
+        <div class="tracking-section" id="myReservationsSection" style="display:none;">
+
+            <button class="backToTrackingMenu">
+    ⬅ Back to Tracking Menu
+</button>
+
+            <h2>Table Reservation Tracking</h2>
+
+            <p class="subtitle">
+                Check the status of your table reservation.
+            </p>
+
+            <p class="subtitle">
+    Your reservations will appear here automatically.
+</p>
+
+                        <div id="bookingResult" class="tracking-result">
+                Enter your Booking ID to check your reservation.
+            </div>
+
+        </div>
+
+        <a href="home.html" style="
+            display: block;
+            margin-top: 30px;
+            color: #d4a017;
+            text-decoration: none;
+            font-weight: bold;
+        ">
+            ← Back to Home
+        </a>
+
+    </div>
+
+
+    <script type="module">
+
+import { db, auth } from "./firebase.js";
+
+import {
+    collection,
+    query,
+    where,
+    onSnapshot,
+    doc,
+    updateDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+let stopOrderTracking = null;
+let deliveredOrderTimer = null;
+let stopBookingTracking = null;
+
+let ordersInitialLoaded = false;
+let bookingsInitialLoaded = false;
+
+function finishInitialTrackingLoad() {
+
+    if (ordersInitialLoaded && bookingsInitialLoaded) {
+        hideLoading();
+    }
+
+}
+
+// TRACKING DASHBOARD NAVIGATION
+
+const trackingMenu = document.getElementById("trackingMenu");
+const foodOrdersSection = document.getElementById("foodOrdersSection");
+const myReservationsSection = document.getElementById("myReservationsSection");
+
+// SHOW FOOD ORDERS
+
+document.getElementById("showFoodOrders").addEventListener("click", () => {
+
+    trackingMenu.style.display = "none";
+    foodOrdersSection.style.display = "block";
+    myReservationsSection.style.display = "none";
+
+});
+
+// SHOW TABLE RESERVATIONS
+
+document.getElementById("showMyReservations").addEventListener("click", () => {
+
+    trackingMenu.style.display = "none";
+    foodOrdersSection.style.display = "none";
+    myReservationsSection.style.display = "block";
+
+});
+
+// BACK TO TRACKING MENU
+
+document.querySelectorAll(".backToTrackingMenu").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        foodOrdersSection.style.display = "none";
+        myReservationsSection.style.display = "none";
+
+        trackingMenu.style.display = "block";
+
+    });
+
+});
+
+
+// SAFE DISPLAY OF CUSTOMER DATA
+
+function safeText(value) {
+    const element = document.createElement("div");
+    element.textContent = value ?? "";
+    return element.innerHTML;
+}
+
+
+// MOTORCYCLE ANIMATION
+
+function updateDeliveryProgress(status) {
+
+    const stages = [
+        "Pending",
+        "Preparing",
+        "Ready",
+        "On the Way",
+        "Delivered"
+    ];
+
+    const progressFill = document.getElementById("progressFill");
+    const motorcycle = document.getElementById("motorcycle");
+    const steps = document.querySelectorAll(".steps .step");
+
+    motorcycle.classList.toggle("waiting", status === "Pending");
+
+    const index = stages.indexOf(status);
+
+    if (index === -1) return;
+
+    const percentage = index * 25;
+
+    progressFill.style.width = percentage + "%";
+    motorcycle.style.left = percentage + "%";
+
+    steps.forEach((step, stepIndex) => {
+        step.classList.toggle("active", stepIndex <= index);
+    });
+
+}
+
+
+// AUTOMATIC CUSTOMER TRACKING
+
+onAuthStateChanged(auth, (user) => {
+
+    if (!user || !user.emailVerified) {
+        window.location.replace("welcome.html");
+        return;
+    }
+
+    const trackingResult = document.getElementById("trackingResult");
+    const bookingResult = document.getElementById("bookingResult");
+
+    showLoading("Fetching your order and reservation details...");
+
+    // AUTOMATIC FOOD ORDER TRACKING
+
+    const ordersQuery = query(
+        collection(db, "orders"),
+        where("customerUid", "==", user.uid)
+    );
+
+    stopOrderTracking = onSnapshot(ordersQuery, (snapshot) => {
+
+        if (snapshot.empty) {
+            trackingResult.textContent = "You haven't placed any food orders yet.";
+            return;
+        }
+
+        const orders = snapshot.docs.map(document => ({
+    id: document.id,
+    ...document.data()
+}));
+
+orders.sort((a, b) =>
+    (b.createdAt?.seconds || 0) -
+    (a.createdAt?.seconds || 0)
+);
+
+// CLEAR PREVIOUS COUNTDOWN
+if (deliveredOrderTimer) {
+    clearTimeout(deliveredOrderTimer);
+    deliveredOrderTimer = null;
+}
+
+// DISPLAY ORDERS AND HIDE DELIVERED ORDERS AFTER 2 MINUTES
+
+function displayOrders() {
+
+    const now = Date.now();
+    const THREE_HOURS = 3 * 60 * 60 * 1000;
+
+    // Convert Firestore Timestamp or milliseconds into milliseconds.
+    function getDeliveredTime(order) {
+        if (!order.deliveredAt) return null;
+
+        if (typeof order.deliveredAt.toMillis === "function") {
+            return order.deliveredAt.toMillis();
+        }
+
+        if (typeof order.deliveredAt === "number") {
+            return order.deliveredAt;
+        }
+
+        return null;
+    }
+
+    // Hide only orders confirmed by the customer after 3 hours.
+    const activeOrders = orders.filter(order => {
+
+        if (order.status !== "Delivered") return true;
+
+        if (order.deliveryConfirmed !== true) return true;
+
+        const deliveredTime = getDeliveredTime(order);
+
+        if (!deliveredTime) return true;
+
+        return now - deliveredTime < THREE_HOURS;
+    });
+
+    trackingResult.innerHTML = "";
+
+    if (activeOrders.length === 0) {
+        trackingResult.textContent = "You have no active food orders.";
+        updateDeliveryProgress("Pending");
+        return;
+    }
+
+    activeOrders.forEach((order, index) => {
+
+        const status = order.status || "Pending";
+
+        const paymentMessage = order.paymentStatus === "Paid"
+            ? "✅ Payment Approved"
+            : "⏳ Payment Pending";
+
+        const messages = {
+            "Awaiting Payment": "💳 Waiting for payment confirmation.",
+            "Pending": "📝 Your order has been received!",
+            "Preparing": "👨‍🍳 Your delicious food is being prepared!",
+            "Ready": "🥡 Your food is ready!",
+            "On the Way": "🏍️ Your rider is bringing your food!",
+            "Delivered": order.deliveryConfirmed === true
+                ? "✅ You have confirmed that your order arrived."
+                : "📦 Your rider says your order has arrived. Please confirm delivery."
+        };
+
+        const card = document.createElement("div");
+        card.className = "tracking-order-card";
+
+        card.innerHTML = `
+            <h3>Order ${index + 1}</h3>
+            <p><strong>Payment:</strong> ${safeText(paymentMessage)}</p>
+            <p><strong>Status:</strong> ${safeText(status)}</p>
+            <p>${safeText(messages[status] || "Your order is being processed.")}</p>
+        `;
+
+        // Show confirmation button only if the rider marked it delivered.
+        if (status === "Delivered" && order.deliveryConfirmed !== true) {
+
+            const confirmButton = document.createElement("button");
+
+            confirmButton.textContent = "CONFIRM DELIVERY";
+
+            confirmButton.addEventListener("click", async () => {
+
+                if (!confirm("Have you received your food?")) {
+                    return;
+                }
+
+                try {
+
+                    confirmButton.disabled = true;
+                    confirmButton.textContent = "CONFIRMING...";
+
+                    await updateDoc(doc(db, "orders", order.id), {
+                        deliveryConfirmed: true,
+                        deliveryConfirmedAt: serverTimestamp()
+                    });
+
+                    alert("Thank you! Your delivery has been confirmed.");
+
+                } catch (error) {
+
+                    confirmButton.disabled = false;
+                    confirmButton.textContent = "CONFIRM DELIVERY";
+
+                    alert("Could not confirm delivery: " + error.message);
+                }
+
+            });
+
+            card.appendChild(confirmButton);
+        }
+
+        trackingResult.appendChild(card);
+
+    });
+
+    updateDeliveryProgress(activeOrders[0].status || "Pending");
+
+    // Schedule removal of confirmed orders after 3 hours.
+    const confirmedDeliveredOrders = activeOrders.filter(order =>
+        order.status === "Delivered" &&
+        order.deliveryConfirmed === true &&
+        getDeliveredTime(order)
+    );
+
+    if (confirmedDeliveredOrders.length > 0) {
+
+        const nextExpiry = Math.min(
+            ...confirmedDeliveredOrders.map(order =>
+                getDeliveredTime(order) + THREE_HOURS
+            )
+        );
+
+        deliveredOrderTimer = setTimeout(
+            displayOrders,
+            Math.max(0, nextExpiry - Date.now())
+        );
+    }
+}
+
+displayOrders();
+
+ordersInitialLoaded = true;
+finishInitialTrackingLoad();
+    }, (error) => {
+
+        console.error("Order tracking error:", error);
+trackingResult.textContent = "Unable to load your orders.";
+
+ordersInitialLoaded = true;
+finishInitialTrackingLoad();
+
+    });
+
+
+    // AUTOMATIC TABLE RESERVATION TRACKING
+
+    const bookingsQuery = query(
+        collection(db, "reservations"),
+        where("customerUid", "==", user.uid)
+    );
+
+    stopBookingTracking = onSnapshot(bookingsQuery, (snapshot) => {
+
+        if (snapshot.empty) {
+    bookingResult.textContent = "You haven't made any table reservations yet.";
+
+    bookingsInitialLoaded = true;
+    finishInitialTrackingLoad();
+
+    return;
+}
+
+        bookingResult.innerHTML = "";
+
+        snapshot.forEach((reservationDocument) => {
+
+            const reservation = reservationDocument.data();
+
+            const status = reservation.status || "Pending";
+
+            const messages = {
+                "Pending": "⏳ Your table reservation is waiting for confirmation.",
+                "Confirmed": "✅ Your table reservation has been confirmed!",
+                "Declined": "❌ Sorry, your table reservation was declined.",
+                "Completed": "🎉 Your reservation has been completed. Thank you for choosing Tasty Haven!"
+            };
+
+            const card = document.createElement("div");
+            card.className = "tracking-order-card";
+
+            card.innerHTML = `
+                <h3>Table Reservation</h3>
+                <p><strong>Date:</strong> ${safeText(reservation.date || "Not available")}</p>
+                <p><strong>Time:</strong> ${safeText(reservation.time || "Not available")}</p>
+                <p><strong>Guests:</strong> ${safeText(reservation.guests || "Not available")}</p>
+                <p><strong>Status:</strong> ${safeText(status)}</p>
+                <p>${safeText(messages[status] || "Your reservation is being processed.")}</p>
+            `;
+
+            bookingResult.appendChild(card);
+
+        });
+
+            bookingsInitialLoaded = true;
+        finishInitialTrackingLoad();
+
+        }, (error) => {
+
+        console.error("Reservation tracking error:", error);
+        bookingResult.textContent = "Unable to load your reservations.";
+
+        bookingsInitialLoaded = true;
+        finishInitialTrackingLoad();
+
+    });
+
+}); // CLOSE onAuthStateChanged
+
+</script>
+
+    <script type="module">
+
+        import { auth } from "./firebase.js";
+
+        import {
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        onAuthStateChanged(auth, async (user) => {
+
+            if (!user) {
+                window.location.replace("welcome.html");
+                return;
+            }
+
+            if (!user.emailVerified) {
+                await signOut(auth);
+                window.location.replace("welcome.html");
+            }
+
+        });
+
+    </script>
+
+    <script src="loading.js"></script>
+
+</body>
+</html>

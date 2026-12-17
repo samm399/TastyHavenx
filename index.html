@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Haven</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, #49351b, transparent 40%),
+                linear-gradient(135deg, #080808, #17120c, #080808);
+            color: white;
+            text-align: center;
+        }
+
+        .welcome-card {
+            width: 90%;
+            max-width: 650px;
+            padding: 55px 30px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6);
+            animation: appear 1.2s ease;
+        }
+
+        .logo {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #e5c46b;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #ddd;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .loading {
+            width: 45px;
+            height: 45px;
+            border: 4px solid #555;
+            border-top: 4px solid #e5c46b;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        .message {
+            color: #e5c46b;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 500px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+        }
+    </style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+    <div class="welcome-card">
+        <div class="logo">🍽️</div>
+
+        <h1>TASTY HAVEN</h1>
+
+        <p class="subtitle">
+            Discover delicious meals, enjoy exceptional dining
+            and experience great food made with love.
+        </p>
+
+        <div class="loading"></div>
+
+        <p class="message">PREPARING YOUR EXPERIENCE...</p>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            window.location.replace("home.html");
+        }, 2500);
+    </script>
+
+</body>
+</html>

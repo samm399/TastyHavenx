@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tasty Haven | Menu</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+        url(https://images.unsplash.com/photo-1700530799809-bfe8221d0465?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    background: rgba(8,8,15,0.85);
+    backdrop-filter: blur(12px);
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #D8C9A7;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #D8C9A7;
+}
+
+/* INTRO */
+
+.menu-intro {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.menu-intro h1 {
+    font-size: 45px;
+    color: #D8C9A7;
+    margin-bottom: 15px;
+}
+
+.menu-intro p {
+    color: #eee;
+    font-size: 16px;
+}
+
+/* SEARCH */
+
+.search-box {
+    text-align: center;
+    margin: 20px auto 35px;
+}
+
+.search-box input {
+    width: 85%;
+    max-width: 520px;
+    padding: 16px 22px;
+    border: 1px solid #D8C9A7;
+    border-radius: 30px;
+    background: rgba(8,8,15,0.85);
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #ccc;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.category-card:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.category-card {
+    position: relative;
+    height: 210px;
+    border: 1px solid #D8C9A7;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.4s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+}
+
+.category-card h3 {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 22px;
+    text-shadow: 2px 2px 6px black;
+}
+
+/* SECTION */
+
+.section-title {
+    text-align: center;
+    color: #D8C9A7;
+    font-size: 30px;
+    margin: 20px 0 35px;
+}
+
+/* FOOD GRID */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 0 8% 70px;
+}
+
+.food-card {
+    background: rgba(10,12,22,0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(214,180,91,0.4);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    border-color: #D8C9A7;
+}
+
+.food-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    color: #e5c46b;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.available {
+    background: #164d29;
+    color: #65ff91;
+}
+
+.unavailable {
+    background: #571c1c;
+    color: #ff7777;
+}
+
+.food-info button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(135deg,#D8C9A7,#D8C9A7);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.food-info button:disabled {
+    background: #555;
+    color: #bbb;
+    cursor: not-allowed;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    margin: 15px 8% 30px;
+    padding: 12px 22px;
+    border: 1px solid #D8C9A7;
+    background: rgba(10,12,22,0.9);
+    color: #D8C9A7;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.back-button:hover {
+    background: #D8C9A7;
+    color: black;
+}
+
+/* HIDDEN SECTIONS */
+
+.hidden {
+    display: none;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    text-align: center;
+    color: white;
+    padding: 30px;
+    font-size: 17px;
+}
+
+footer {
+    background: rgba(5,5,12,0.95);
+    padding: 30px;
+    text-align: center;
+    color: #aaa;
+    border-top: 1px solid rgba(214,180,91,0.3);
+}
+
+@media(max-width:600px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .menu-intro h1 {
+        font-size: 34px;
+    }
+
+}
+
+/* SHOPPING CART BUTTON */
+
+.cart-button {
+    background: linear-gradient(135deg, #D8C9A7, #D8C9A7);
+    color: #111;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-button:hover {
+    transform: scale(1.05);
+}
+
+.cart-button span {
+    background: #111;
+    color: #D8C9A7;
+    padding: 4px 8px;
+    border-radius: 50%;
+    margin-left: 5px;
+}
+
+/* SHOPPING CART DESIGN */
+
+#cartPage {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(10,12,22,0.92);
+    border: 1px solid #D8C9A7;
+    border-radius: 15px;
+}
+
+#cartItems {
+    margin-top: 25px;
+    min-height: 100px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(214,180,91,0.3);
+    border-radius: 10px;
+}
+
+.cart-item img {
+    width: 90px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 1px solid #D8C9A7;
+}
+
+.cart-total h3 {
+    color: #D8C9A7;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.cart-total button {
+    padding: 14px 25px;
+    background: linear-gradient(135deg,#D8C9A7,#D8C9A7);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .cart-total {
+        text-align: center;
+    }
+}
+
+/* CHECKOUT PAGE DESIGN */
+
+.checkout-container {
+    max-width: 650px;
+    margin: 30px auto 60px;
+    padding: 30px;
+    background: rgba(10,12,22,0.95);
+    border: 1px solid #D8C9A7;
+    border-radius: 15px;
+}
+
+.checkout-container h3 {
+    color: #D8C9A7;
+    margin-bottom: 20px;
+}
+
+#checkoutForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#checkoutForm input,
+#checkoutForm textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #D8C9A7;
+    border-radius: 8px;
+    background: #171725;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+#checkoutForm textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#checkoutForm input::placeholder,
+#checkoutForm textarea::placeholder {
+    color: #aaa;
+}
+
+#checkoutItems {
+    color: white;
+    line-height: 2;
+    padding: 15px 0;
+}
+
+#checkoutForm button {
+    padding: 15px;
+    background: linear-gradient(135deg,#D8C9A7,#D8C9A7);
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#checkoutForm button:hover {
+    transform: scale(1.02);
+}
+
+@media(max-width:600px) {
+    .checkout-container {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
+#paymentSection {
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 25px;
+    text-align: center;
+    background: #171717;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    color: white;
+    animation: paymentAppear 0.6s ease;
+}
+
+.payment-card {
+    padding: 20px;
+    margin-top: 20px;
+    background: #222;
+    border-radius: 12px;
+}
+
+.payment-card h3 {
+    color: #d4af37;
+}
+
+.account-number-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.account-number-box strong {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.account-number-box button {
+    padding: 10px 16px;
+    background: #d4af37;
+    color: black;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#copyMessage {
+    color: #d4af37;
+    font-weight: bold;
+}
+
+@keyframes paymentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+<link rel="stylesheet" href="loading.css">
+
+<!-- GOOGLE MAPS -->
+
+<script>
+    window.initTastyHavenMap = function () {
+        window.googleMapsReady = true;
+        console.log("Tasty Haven Google Maps is ready!");
+    };
+</script>
+
+<script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVDJmrB1MmtqEhuCgqItAglk4Kl_mQOiM&libraries=places&callback=initTastyHavenMap&loading=async&v=weekly"
+    defer>
+</script>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">TASTY HAVEN</div>
+
+    <nav>
+    <a href="home.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="booking.html">Book a Table</a>
+    <a href="track.html">Track Order</a>
+    <a href="About us.html">About us</a>
+    <a href="Contact.html">Contact</a>
+</nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+    🛒 Cart <span id="cartCount">0</span>
+</button>
+
+</header>
+
+<section class="menu-intro">
+
+    <h1>Explore Our Menu</h1>
+
+    <p>Discover delicious meals prepared with love.</p>
+
+</section>
+
+<div class="search-box">
+
+    <input type="text" id="foodSearch"
+    placeholder="Search for your favourite food...">
+
+</div>
+
+<!-- CATEGORY PAGE -->
+
+<section id="categoryPage">
+
+    <h2 class="section-title">Explore Our Categories</h2>
+
+    <div class="categories">
+
+    <!-- RICE -->
+    <div class="category-card"
+    style="background-image: linear-gradient(transparent, rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=700')"
+    onclick="openCategory('rice')">
+
+        <h3>Rice Dishes</h3>
+    </div>
+
+
+    <!-- SOUP -->
+    <div class="category-card"
+    style="background-image: linear-gradient(transparent, rgba(0,0,0,0.65)), url('https://cdn.shopify.com/s/files/1/0618/7643/7079/files/Egusi_Soup.png?v=1762426628')"
+    onclick="openCategory('soup')">
+
+        <h3>Soups & Swallow</h3>
+    </div>
+
+
+    <!-- SPECIALS -->
+    <div class="category-card"
+    style="background-image: linear-gradient(transparent, rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1547592180-85f173990554?w=700')"
+    onclick="openCategory('special')">
+
+        <h3>Nigerian Specials</h3>
+    </div>
+
+
+    <!-- SNACKS -->
+    <div class="category-card"
+    style="background-image: linear-gradient(transparent, rgba(0,0,0,0.65)), url('https://dcvrfpttsu6tk.cloudfront.net/images/blog/images/2024-08-23-12-40-24-66c835e0408f9-5.jpg')"
+    onclick="openCategory('snack')">
+
+        <h3>Snacks</h3>
+    </div>
+
+
+    <!-- DRINKS -->
+    <div class="category-card"
+    style="background-image: linear-gradient(transparent, rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700')"
+    onclick="openCategory('drink')">
+
+        <h3>Drinks</h3>
+    </div>
+
+</div>
+
+</section>
+
+<!-- SHOPPING CART PANEL -->
+
+<section id="cartPage" class="hidden">
+
+    <button class="back-button" onclick="toggleCart()">
+        ← Continue Shopping
+    </button>
+
+    <h2 class="section-title">Your Shopping Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <h3>Total: ₦<span id="cartTotal">0</span></h3>
+
+        <button onclick="checkout()">
+            Proceed to Checkout
+        </button>
+    </div>
+
+</section>
+
+<!-- CHECKOUT PAGE -->
+
+<section id="checkoutPage" class="hidden">
+
+    <button class="back-button" onclick="backToCart()">
+        ← Back to Cart
+    </button>
+
+    <h2 class="section-title">Checkout</h2>
+
+    <div class="checkout-container">
+
+        <h3>Customer Information</h3>
+
+        <form id="checkoutForm">
+
+            <input type="text" id="customerName"
+            placeholder="Full Name" required>
+
+            <input type="tel" id="customerPhone"
+            placeholder="Phone Number" required>
+
+            <h3>Choose How to Receive Your Food</h3>
+
+            <label>
+                <input type="radio" name="deliveryMethod"
+                value="Pickup" required>
+                🛍️ Pickup
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="radio" name="deliveryMethod"
+                value="Home Delivery">
+                🚚 Home Delivery
+            </label>
+
+           <div id="deliveryAddressSection" style="display:none;">
+
+    <h3>Delivery Address</h3>
+
+    <input
+        type="text"
+        id="mapSearch"
+        placeholder="Search your delivery location"
+    >
+
+    <button type="button" id="searchLocationButton">
+        Search Location
+    </button>
+
+    <button type="button" id="useMyLocationButton">
+    📍 Use My Location
+</button>
+
+    <p id="mapMessage" style="color:#D8C9A7;">
+        Search for your delivery location on the map.
+    </p>
+
+    <div id="deliveryMap"
+         style="height:350px; width:100%; border-radius:12px; margin:15px 0;">
+    </div>
+
+    <p style="color:white;">
+        Move the map marker to your exact delivery location.
+    </p>
+
+    <textarea
+    id="customerAddress"
+    placeholder="Enter your street, area and nearest landmark (e.g. Egbeda, Abule Odu, Lagos)"
+    required
+></textarea>
+
+</div>
+
+            <h3>Your Order</h3>
+
+            <div id="checkoutItems"></div>
+
+            <h3>Food Subtotal: ₦<span id="foodSubtotal">0</span></h3>
+
+<h3>Number of Packages: <span id="packageCount">0</span></h3>
+
+<h3>Delivery Fee: ₦<span id="deliveryFee">0</span></h3>
+
+<h2>Final Total: ₦<span id="checkoutTotal">0</span></h2>
+
+            <button type="submit">Place Order</button>
+
+        </form>
+
+    </div>
+
+    <!-- PAYMENT DETAILS -->
+
+<div id="paymentSection" class="hidden">
+
+    <h2>Order Successfully Placed!</h2>
+
+    <p>Your order has been received. Please make your payment using the details below.</p>
+
+    <div class="payment-card">
+
+        <h3>OPay Bank Transfer</h3>
+
+        <p>Account Name</p>
+        <h3>TEMITOPE MARY KEHINDE</h3>
+
+        <p>Account Number</p>
+
+        <div class="account-number-box">
+
+            <strong id="accountNumber">8028630292</strong>
+
+            <button type="button" onclick="copyAccountNumber()">
+                📋 Copy
+            </button>
+
+        </div>
+
+        <p id="copyMessage"></p>
+
+        <h3>Amount to Pay: ₦<span id="paymentAmount">0</span></h3>
+
+        <p id="paymentOrderId"></p>
+
+        <p id="pickupDetails"></p>
+
+        <p>Your payment will be checked by our admin.</p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- FOOD PAGE -->
+
+<section id="foodPage" class="hidden">
+
+    <button class="back-button" onclick="goBack()">
+        ← Back to Categories
+    </button>
+
+    <h2 class="section-title" id="foodHeading">Rice Dishes</h2>
+
+    <div class="food-grid" id="foodGrid"></div>
+
+</section>
+
+<!-- SEARCH RESULTS -->
+
+<section id="searchPage" class="hidden">
+
+    <h2 class="section-title">Search Results</h2>
+
+    <div class="food-grid" id="searchGrid"></div>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Tasty Haven. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+    // PICKUP OR HOME DELIVERY
+
+document.querySelectorAll('input[name="deliveryMethod"]').forEach(option => {
+
+    option.addEventListener("change", function() {
+
+        const addressSection = document.getElementById("deliveryAddressSection");
+
+        updateCheckoutTotals();
+
+        if (this.value === "Home Delivery") {
+
+            addressSection.style.display = "block";
+
+            document.getElementById("customerAddress").required = true;
+
+        } else {
+
+            addressSection.style.display = "none";
+
+            document.getElementById("customerAddress").value = "";
+
+            document.getElementById("customerAddress").required = false;
+
+        }
+
+    });
+
+});
+
+/* FOOD COLLECTION */
+
+const foods = [
+
+    {
+        name: "Jollof Rice",
+        category: "rice",
+        price: 3500,
+        image: "https://plus.unsplash.com/premium_photo-1694141252774-c937d97641da?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        description: "Delicious Nigerian party jollof rice.",
+        available: true
+    },
+
+    {
+        name: "Fried Rice",
+        category: "rice",
+        price: 4000,
+        image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600",
+        description: "Special fried rice with vegetables.",
+        available: true
+    },
+
+    {
+        name: "White Rice & Stew",
+        category: "rice",
+        price: 3000,
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/White_rice_and_stew_%28Banga_stew%29_%28Nigerian_dish%29.jpg/960px-White_rice_and_stew_%28Banga_stew%29_%28Nigerian_dish%29.jpg",
+        description: "White rice served with delicious stew.",
+        available: true
+    },
+
+    {
+        name: "Coconut Rice",
+        category: "rice",
+        price: 4500,
+        image: "https://images.unsplash.com/photo-1733414717515-d997dafb7341?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        description: "Tasty rice cooked with coconut flavour.",
+        available: false
+    },
+
+    {
+        name: "Ofada Rice",
+        category: "rice",
+        price: 5000,
+        image: "https://upload.wikimedia.org/wikipedia/commons/8/85/Ofada_Rice.jpg",
+        description: "Traditional Ofada rice with ayamase sauce.",
+        available: true
+    },
+
+    {
+        name: "Rice & Beans",
+        category: "rice",
+        price: 3500,
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/25/Rice_and_beans_food_in_Northern_Nigeria.jpg",
+        description: "Rice and beans served with tasty stew.",
+        available: true
+    },
+
+    {
+        name: "Egusi Soup",
+        category: "soup",
+        price: 3500,
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Melon_soup_%28Egusi%29_and_swallow_%28_Nigerian_dish%29.jpg/500px-Melon_soup_%28Egusi%29_and_swallow_%28_Nigerian_dish%29.jpg",
+        description: "Traditional Nigerian egusi soup.",
+        available: true
+    },
+
+    {
+        name: "Efo Riro",
+        category: "soup",
+        price: 4000,
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Efo_riro.jpg",
+        description: "Rich Nigerian vegetable soup.",
+        available: true
+    },
+
+    {
+        name: "Okra Soup",
+        category: "soup",
+        price: 3000,
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Okra_Soup.jpg",
+        description: "Delicious traditional okra soup.",
+        available: true
+    },
+
+    {
+        name: "Goat Meat Pepper Soup",
+        category: "special",
+        price: 5000,
+        image: "https://media.istockphoto.com/id/2281876961/photo/stewed-lamb-ribs.jpg?s=1024x1024&w=is&k=20&c=tjtA58kwHjJ9bCs4IGZOdB6SnYDzX4IQdexfEyuVmlo=",
+        description: "Hot and spicy goat meat pepper soup.",
+        available: false
+    },
+
+    {
+        name: "Beef Suya",
+        category: "special",
+        price: 4500,
+        image: "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600",
+        description: "Spicy grilled Nigerian beef suya.",
+        available: true
+    },
+
+    {
+        name: "Puff Puff",
+        category: "snack",
+        price: 1500,
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Puff-Puff.jpg",
+        description: "Soft and sweet Nigerian puff puff.",
+        available: true
+    },
+
+    {
+        name: "Meat Pie",
+        category: "snack",
+        price: 1200,
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Meat_pie_in_Northern_Nigeria.jpg",
+        description: "Freshly baked Nigerian meat pie.",
+        available: true
+    },
+
+    {
+        name: "Zobo Drink",
+        category: "drink",
+        price: 1000,
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Zobo_drink.jpg",
+        description: "Refreshing Nigerian zobo drink.",
+        available: true
+    },
+
+    {
+        name: "Chapman",
+        category: "drink",
+        price: 1800,
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chapman_drink.jpg",
+        description: "Refreshing Nigerian Chapman drink.",
+        available: true
+    }
+
+];
+/* FORMAT PRICE */
+
+function formatPrice(price) {
+    return "₦" + price.toLocaleString("en-NG");
+}
+
+/* CREATE FOOD CARD */
+
+function createFoodCard(food) {
+
+    return `
+
+        <div class="food-card">
+
+            <img src="${food.image}" alt="${food.name}">
+
+            <div class="food-info">
+
+                <h3>${food.name}</h3>
+
+                <p>${food.description}</p>
+
+                <div class="price">
+                    ${formatPrice(food.price)}
+                </div>
+
+                <span class="status ${food.available ? 'available' : 'unavailable'}">
+                    ${food.available ? '● Available' : '● Currently Unavailable'}
+                </span>
+
+                <button
+                    ${food.available ? '' : 'disabled'}
+                    onclick="addToCart('${food.name}')">
+
+                    ${food.available ? 'Add to Cart' : 'Currently Unavailable'}
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* OPEN CATEGORY */
+
+function openCategory(category) {
+
+    const categoryNames = {
+        rice: "Rice Dishes",
+        soup: "Soups & Swallow",
+        special: "Nigerian Specials",
+        snack: "Snacks",
+        drink: "Drinks"
+    };
+
+    document.getElementById("categoryPage").classList.add("hidden");
+
+    document.getElementById("searchPage").classList.add("hidden");
+
+    document.getElementById("foodPage").classList.remove("hidden");
+
+    document.getElementById("foodHeading").textContent =
+    categoryNames[category];
+
+    const selectedFoods = foods.filter(food =>
+        food.category === category
+    );
+
+    document.getElementById("foodGrid").innerHTML =
+    selectedFoods.map(createFoodCard).join("");
+
+    document.getElementById("foodSearch").value = "";
+
+}
+
+/* BACK TO CATEGORIES */
+
+function goBack() {
+
+    document.getElementById("foodPage").classList.add("hidden");
+
+    document.getElementById("searchPage").classList.add("hidden");
+
+    document.getElementById("categoryPage").classList.remove("hidden");
+
+    document.getElementById("foodSearch").value = "";
+
+}
+
+/* SEARCH */
+
+document.getElementById("foodSearch").addEventListener("input", function() {
+
+    const search = this.value.toLowerCase().trim();
+
+    if (search === "") {
+
+        document.getElementById("searchPage").classList.add("hidden");
+
+        document.getElementById("foodPage").classList.add("hidden");
+
+        document.getElementById("categoryPage").classList.remove("hidden");
+
+        return;
+
+    }
+
+    document.getElementById("categoryPage").classList.add("hidden");
+
+    document.getElementById("foodPage").classList.add("hidden");
+
+    document.getElementById("searchPage").classList.remove("hidden");
+
+    const results = foods.filter(food =>
+        food.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("searchGrid").innerHTML =
+    results.length
+    ? results.map(createFoodCard).join("")
+    : '<p class="empty-message">No food found. Try another search.</p>';
+
+});
+
+/* SHOPPING CART SYSTEM */
+
+let cart = [];
+
+
+/* ADD FOOD TO CART */
+
+function addToCart(foodName) {
+
+    const food = foods.find(item => item.name === foodName);
+
+    if (!food || !food.available) return;
+
+    const existingItem = cart.find(item => item.name === foodName);
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            ...food,
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+
+    alert(foodName + " added to cart!");
+
+}
+
+
+/* UPDATE CART */
+
+function updateCart() {
+
+    const cartCount = cart.reduce((total, item) =>
+        total + item.quantity, 0);
+
+    document.getElementById("cartCount").textContent = cartCount;
+
+    renderCart();
+
+}
+
+
+/* DISPLAY CART ITEMS */
+
+function renderCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+        '<p class="empty-message">Your shopping cart is empty.</p>';
+
+        cartTotal.textContent = "0";
+
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+
+        <div class="cart-item">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="cart-details">
+
+                <h3>${item.name}</h3>
+
+                <p>Unit Price: ${formatPrice(item.price)}</p>
+
+                <p>Subtotal: ${formatPrice(item.price * item.quantity)}</p>
+
+            </div>
+
+            <div class="quantity-controls">
+
+                <button onclick="changeQuantity('${item.name}', -1)">−</button>
+
+                <span>${item.quantity}</span>
+
+                <button onclick="changeQuantity('${item.name}', 1)">+</button>
+
+            </div>
+
+            <button onclick="removeFromCart('${item.name}')">
+                Remove
+            </button>
+
+        </div>
+
+    `).join("");
+
+    // Calculate food subtotal
+
+    const subtotal = cart.reduce(
+        (sum, item) => sum + (item.price * item.quantity),
+        0
+    );
+
+    cartTotal.textContent = subtotal.toLocaleString("en-NG");
+
+}
+
+/* CHANGE QUANTITY */
+
+function changeQuantity(foodName, amount) {
+
+    const item = cart.find(food => food.name === foodName);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+
+        cart = cart.filter(food => food.name !== foodName);
+
+    }
+
+    updateCart();
+
+}
+
+
+/* REMOVE FOOD */
+
+function removeFromCart(foodName) {
+
+    cart = cart.filter(item => item.name !== foodName);
+
+    updateCart();
+
+}
+
+
+/* OPEN AND CLOSE CART */
+
+function toggleCart() {
+
+    const cartPage = document.getElementById("cartPage");
+
+    if (cartPage.classList.contains("hidden")) {
+
+        document.getElementById("categoryPage").classList.add("hidden");
+
+        document.getElementById("foodPage").classList.add("hidden");
+
+        document.getElementById("searchPage").classList.add("hidden");
+
+        cartPage.classList.remove("hidden");
+
+        renderCart();
+
+    } else {
+
+        cartPage.classList.add("hidden");
+
+        document.getElementById("categoryPage").classList.remove("hidden");
+
+    }
+
+}
+
+/* COPY OPAY ACCOUNT NUMBER */
+
+async function copyAccountNumber() {
+
+    const accountNumber = document.getElementById("accountNumber").textContent;
+
+    try {
+
+        await navigator.clipboard.writeText(accountNumber);
+
+        document.getElementById("copyMessage").textContent =
+            "✓ Account number copied!";
+
+    } catch (error) {
+
+        document.getElementById("copyMessage").textContent =
+            "Unable to copy. Please copy the number manually.";
+
+    }
+
+}
+
+
+/* CHECKOUT FUNCTION */
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    document.getElementById("cartPage").classList.add("hidden");
+
+    document.getElementById("categoryPage").classList.add("hidden");
+
+    document.getElementById("foodPage").classList.add("hidden");
+
+    document.getElementById("searchPage").classList.add("hidden");
+
+    document.getElementById("checkoutPage").classList.remove("hidden");
+
+    
+    const checkoutItems = document.getElementById("checkoutItems");
+
+    checkoutItems.innerHTML = cart.map(item => `
+        <p>
+            ${item.name} × ${item.quantity}
+            — ${formatPrice(item.price * item.quantity)}
+        </p>
+    `).join("");
+
+    const total = cart.reduce((sum, item) =>
+        sum + item.price * item.quantity, 0);
+
+        document.getElementById("checkoutTotal").textContent =
+        total.toLocaleString("en-NG");
+
+        updateCheckoutTotals();
+
+}
+
+
+/* NEW DELIVERY CALCULATION */
+
+function updateCheckoutTotals() {
+
+    const subtotal = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    const totalPackages = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    const deliveryMethod = document.querySelector(
+        'input[name="deliveryMethod"]:checked'
+    )?.value;
+
+    const deliveryFee = deliveryMethod === "Home Delivery"
+        ? (window.deliveryFeeForOrder || 0)
+        : 0;
+
+    const total = subtotal + deliveryFee;
+
+    document.getElementById("foodSubtotal").textContent =
+        subtotal.toLocaleString("en-NG");
+
+    document.getElementById("packageCount").textContent =
+        totalPackages;
+
+    document.getElementById("deliveryFee").textContent =
+        deliveryFee.toLocaleString("en-NG");
+
+    document.getElementById("checkoutTotal").textContent =
+        total.toLocaleString("en-NG");
+}
+
+/* BACK TO CART */
+
+function backToCart() {
+    // Keep your existing code here.
+}
+
+</script>
+
+
+<script type="module">
+
+import { db, auth } from "./firebase.js";
+
+import {
+    addDoc,
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+console.log("Tasty Haven Firebase connected!");
+
+// =====================================
+// TASTY HAVEN GOOGLE MAPS DELIVERY SYSTEM
+// =====================================
+
+let deliveryMap;
+let customerMarker;
+let restaurantMarker;
+let geocoder;
+let customerLocation = null;
+
+const restaurantLocation = {
+    lat: 6.589776,
+    lng: 3.278504
+};
+
+const restaurantAddress =
+    "20 Mustapha Adeleke Street, Abule Odu, Egbeda, Lagos, Nigeria";
+
+
+// INITIALIZE GOOGLE MAP
+
+async function initializeDeliveryMap() {
+
+    const message = document.getElementById("mapMessage");
+
+    try {
+
+        message.textContent = "Loading Google Maps...";
+
+        // WAIT FOR GOOGLE MAPS TO LOAD
+        let attempts = 0;
+
+       while (!window.googleMapsReady || !window.google || !google.maps.importLibrary) {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    attempts++;
+
+    if (attempts >= 20) {
+        throw new Error("Google Maps failed to load. Check your API key.");
+    }
+}
+
+        // MAP ALREADY EXISTS
+        if (deliveryMap) {
+
+            google.maps.event.trigger(deliveryMap, "resize");
+
+            return;
+
+        }
+
+        geocoder = new google.maps.Geocoder();
+
+        deliveryMap = new google.maps.Map(
+            document.getElementById("deliveryMap"),
+            {
+                center: restaurantLocation,
+                zoom: 15,
+                mapTypeControl: false,
+                streetViewControl: false,
+                fullscreenControl: true
+            }
+        );
+
+        // RESTAURANT MARKER
+        restaurantMarker = new google.maps.Marker({
+            position: restaurantLocation,
+            map: deliveryMap,
+            title: "Tasty Haven Restaurant"
+        });
+
+        // CUSTOMER MARKER
+        customerMarker = new google.maps.Marker({
+            position: restaurantLocation,
+            map: deliveryMap,
+            title: "Your delivery location",
+            draggable: true
+        });
+
+        // MARKER DRAGGING
+        customerMarker.addListener("dragend", async function() {
+
+            const position = customerMarker.getPosition();
+
+            customerLocation = {
+                lat: position.lat(),
+                lng: position.lng()
+            };
+
+            
+            await updateDeliveryDistance();
+
+        });
+
+        // MAP CLICKING
+        deliveryMap.addListener("click", async function(event) {
+
+            customerMarker.setPosition(event.latLng);
+
+            customerLocation = {
+                lat: event.latLng.lat(),
+                lng: event.latLng.lng()
+            };
+
+            
+            await updateDeliveryDistance();
+
+        });
+
+        message.textContent =
+            "Google Maps loaded! Search for your address or select your location on the map.";
+
+        console.log("Tasty Haven delivery map initialized successfully!");
+
+   } catch (error) {
+
+    console.error("Google Maps initialization error:", error);
+
+    message.textContent = error.message;
+
+    throw error;
+
+}
+
+}
+
+// SEARCH ADDRESS USING GOOGLE PLACES API
+async function searchGoogleAddress(address) {
+
+    const { Place } = await google.maps.importLibrary("places");
+
+    const { places } = await Place.searchByText({
+        textQuery: `${address}, Lagos, Nigeria`,
+        fields: [
+            "displayName",
+            "location",
+            "formattedAddress"
+        ],
+        maxResultCount: 1
+    });
+
+    if (!places || places.length === 0) {
+        throw new Error("Address not found. Try another location.");
+    }
+
+    const place = places[0];
+
+    return {
+        geometry: {
+            location: place.location
+        },
+        formatted_address: place.formattedAddress
+    };
+}
+
+    
+// SEARCH BUTTON
+
+document.getElementById("searchLocationButton")
+    .addEventListener("click", async function() {
+
+        const search = document.getElementById("mapSearch").value.trim();
+
+        const message = document.getElementById("mapMessage");
+
+        if (!search) {
+            message.textContent = "Please enter a delivery address.";
+            return;
+        }
+
+        try {
+
+            if (!deliveryMap) {
+                await initializeDeliveryMap();
+            }
+
+           
+            message.textContent = "Searching for your address...";
+
+            const result = await searchGoogleAddress(search);
+
+            const location = result.geometry.location;
+
+            customerLocation = {
+                lat: location.lat(),
+                lng: location.lng()
+            };
+
+            customerMarker.setPosition(location);
+
+            deliveryMap.setCenter(location);
+            deliveryMap.setZoom(17);
+
+            document.getElementById("customerAddress").value =
+                result.formatted_address;
+
+            await updateDeliveryDistance();
+
+        } catch (error) {
+
+            console.error("Address search error:", error);
+
+            message.textContent = error.message;
+
+        }
+
+    });
+
+    document.getElementById("useMyLocationButton")
+.addEventListener("click", async function () {
+
+    const button = this;
+    const message = document.getElementById("mapMessage");
+
+    if (!navigator.geolocation) {
+        message.textContent = "Location is not supported by this browser.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Finding your location...";
+    message.textContent = "Please allow location access.";
+
+    try {
+        if (!deliveryMap) {
+            await initializeDeliveryMap();
+        }
+
+        navigator.geolocation.getCurrentPosition(async position => {
+
+            try {
+                customerLocation = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                };
+
+                const location = new google.maps.LatLng(
+                    customerLocation.lat,
+                    customerLocation.lng
+                );
+
+                customerMarker.setPosition(location);
+                deliveryMap.setCenter(location);
+                deliveryMap.setZoom(17);
+
+                await updateDeliveryDistance();
+
+                message.textContent =
+                    "Your current location has been selected.";
+
+            } catch (error) {
+                console.error(error);
+                message.textContent =
+                    "Could not get your address. Please search manually.";
+            }
+
+            button.disabled = false;
+            button.textContent = "📍 Use My Location";
+
+        }, error => {
+
+            console.error("Location error:", error);
+
+            message.textContent =
+                error.code === 1
+                ? "Location permission was denied. Please allow location access."
+                : "Could not detect your location. Please search manually.";
+
+            button.disabled = false;
+            button.textContent = "📍 Use My Location";
+
+        }, {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        message.textContent =
+            "Google Maps is not ready. Please try again.";
+
+        button.disabled = false;
+        button.textContent = "📍 Use My Location";
+    }
+});
+
+// CALCULATE DELIVERY ROAD DISTANCE
+
+let deliveryDistanceKm = null;
+window.deliveryFeeForOrder = 0;
+let riderEarning = 0;
+let tastyHavenEarning = 0;
+
+async function updateDeliveryDistance() {
+    const message = document.getElementById("mapMessage");
+
+    if (!restaurantLocation || !customerLocation) {
+        message.textContent = "Please select a delivery location.";
+        return;
+    }
+
+    try {
+        message.textContent = "Calculating road distance...";
+
+        const start = `${restaurantLocation.lng},${restaurantLocation.lat}`;
+        const end = `${customerLocation.lng},${customerLocation.lat}`;
+
+        const url =
+            `https://router.project-osrm.org/route/v1/driving/${start};${end}?overview=false`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!response.ok || data.code !== "Ok" || !data.routes.length) {
+            throw new Error("Could not calculate the road distance.");
+        }
+
+        deliveryDistanceKm = data.routes[0].distance / 1000;
+
+        if (deliveryDistanceKm <= 5) {
+            window.deliveryFeeForOrder = 350;
+            riderEarning = 200;
+            tastyHavenEarning = 150;
+        } else {
+            window.deliveryFeeForOrder = 1000;
+            riderEarning = 800;
+            tastyHavenEarning = 200;
+        }
+
+        message.textContent =
+            `Road distance: ${deliveryDistanceKm.toFixed(2)} km. ` +
+            `Delivery fee: ₦${window.deliveryFeeForOrder.toLocaleString("en-NG")}`;
+
+        updateCheckoutTotals();
+
+    } catch (error) {
+        console.error("Distance calculation error:", error);
+
+        deliveryDistanceKm = null;
+        window.deliveryFeeForOrder = 0;
+        riderEarning = 0;
+        tastyHavenEarning = 0;
+
+        updateCheckoutTotals();
+
+        message.textContent =
+            "Could not calculate the road distance. Please try again.";
+    }
+}
+
+// HANDLE PICKUP AND HOME DELIVERY
+
+document.querySelectorAll('input[name="deliveryMethod"]').forEach(option => {
+
+    option.addEventListener("change", function() {
+
+        if (this.value === "Home Delivery") {
+
+            setTimeout(initializeDeliveryMap, 300);
+
+        } else if (this.value === "Pickup") {
+
+            // Clear delivery information
+            customerLocation = null;
+            deliveryDistanceKm = null;
+
+            window.deliveryFeeForOrder = 0;
+            riderEarning = 0;
+            tastyHavenEarning = 0;
+
+            // Update checkout total
+            updateCheckoutTotals();
+
+            document.getElementById("mapMessage").textContent =
+                "Pickup selected. No delivery fee.";
+
+        }
+
+    });
+
+});
+
+
+
+// LOAD FOOD AVAILABILITY FROM FIREBASE
+
+async function loadFoodAvailability() {
+    try {
+        const snapshot = await getDocs(collection(db, "foodAvailability"));
+
+        const availability = {};
+
+        snapshot.forEach((docSnap) => {
+            availability[docSnap.id] = docSnap.data().available;
+        });
+
+        foods.forEach((food) => {
+            const foodId = food.name
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_|_$/g, "");
+
+            food.available = availability[foodId] !== false;
+        });
+
+        console.log("Food availability loaded!");
+
+    } catch (error) {
+        console.error("Could not load food availability:", error);
+    }
+}
+
+
+document.getElementById("checkoutForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    try {
+
+        const user = auth.currentUser;
+
+if (!user) {
+    alert("Please create an account or log in before placing your order.");
+    window.location.href = "intro.html";
+    return;
+}
+
+if (!user.emailVerified) {
+    alert("Please verify your Gmail before placing your order.");
+    window.location.href = "welcome.html";
+    return;
+}
+
+        const deliveryMethod = document.querySelector(
+            'input[name="deliveryMethod"]:checked'
+        )?.value;
+
+        if (!deliveryMethod) {
+            alert("Please choose Pickup or Home Delivery.");
+            return;
+        }
+
+        const address = document.getElementById("customerAddress").value.trim();
+
+        if (deliveryMethod === "Home Delivery" && !address) {
+            alert("Please enter your delivery address.");
+            return;
+        }
+
+        const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+);
+
+const totalPackages = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+);
+
+// DISTANCE-BASED DELIVERY PAYMENT
+
+if (deliveryMethod === "Home Delivery") {
+
+    if (
+        deliveryDistanceKm === null ||
+        !customerLocation ||
+        !window.deliveryFeeForOrder
+    ) {
+        alert("Please select your delivery location and wait for distance calculation.");
+        return;
+    }
+
+}
+
+const deliveryFee = deliveryMethod === "Home Delivery"
+    ? window.deliveryFeeForOrder
+    : 0;
+
+const total = subtotal + deliveryFee;
+
+        // Generate a six-digit PIN for pickup orders.
+        const pickupPIN = deliveryMethod === "Pickup"
+            ? String(Math.floor(100000 + Math.random() * 900000))
+            : null;
+
+        const order = {
+
+            customerUid: user.uid,
+
+            customerName: document.getElementById("customerName").value.trim(),
+
+            customerPhone: document.getElementById("customerPhone").value.trim(),
+
+            deliveryMethod: deliveryMethod,
+
+            customerAddress: deliveryMethod === "Home Delivery" ? address : "",
+
+
+            pickupPIN: pickupPIN,
+
+            items: cart.map(item => ({
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity
+            })),
+
+            subtotal: subtotal,
+
+deliveryFee: deliveryFee,
+
+requiredVehicleType: deliveryMethod === "Home Delivery"
+    ? (deliveryDistanceKm <= 5 ? "Bicycle" : "Motorcycle")
+    : "",
+
+deliveryDistanceKm: deliveryMethod === "Home Delivery"
+    ? deliveryDistanceKm
+    : 0,
+
+riderEarning: deliveryMethod === "Home Delivery"
+    ? riderEarning
+    : 0,
+
+tastyHavenEarning: deliveryMethod === "Home Delivery"
+    ? tastyHavenEarning
+    : 0,
+
+deliveryLatitude: deliveryMethod === "Home Delivery"
+    ? customerLocation.lat
+    : null,
+
+deliveryLongitude: deliveryMethod === "Home Delivery"
+    ? customerLocation.lng
+    : null,
+
+total: total,
+
+            paymentMethod: "OPay Bank Transfer",
+
+            paymentStatus: "Awaiting Transfer",
+
+            paymentReference: "",
+
+            status: "Awaiting Payment",
+
+            createdAt: new Date()
+
+        };
+
+        showLoading("Placing your order...");
+
+const orderRef = await addDoc(
+    collection(db, "orders"),
+    order
+);
+
+hideLoading();
+
+        // DISPLAY PAYMENT DETAILS
+
+document.getElementById("paymentAmount").textContent =
+    total.toLocaleString("en-NG");
+
+document.getElementById("paymentOrderId").textContent =
+    "Order ID: " + orderRef.id;
+
+document.getElementById("pickupDetails").textContent =
+    pickupPIN
+    ? "Your Pickup PIN: " + pickupPIN + ". Show this PIN when collecting your food."
+    : "";
+
+document.getElementById("paymentSection").classList.remove("hidden");
+
+document.getElementById("paymentSection").scrollIntoView({
+    behavior: "smooth"
+});
+
+        cart = [];
+
+        updateCart();
+
+        document.getElementById("checkoutForm").reset();
+
+    } catch (error) {
+
+    hideLoading();
+
+    console.error("Order error:", error);
+
+    alert("Sorry, your order could not be placed. Please try again.");
+
+}
+
+});
+
+await loadFoodAvailability();
+
+</script>
+
+<script src="loading.js"></script>
+
+</body>
+</html>

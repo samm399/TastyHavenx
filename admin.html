@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasty Haven Admin Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #080f1c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #d4af37;
+}
+
+.box {
+    background: #101827;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 850px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    background: #1c293b;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 8px 5px 8px 0;
+    background: #d4af37;
+    color: #080f1c;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+button:hover {
+    background: #f0ce62;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: #1c293b;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border: 1px solid #d4af37;
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+select {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    background: white;
+    color: black;
+}
+
+#message {
+    color: #ff7777;
+    font-weight: bold;
+}
+
+.success {
+    color: #70e090;
+}
+
+.rider-category-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.riderCategoryBtn {
+    padding: 16px 10px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #1c293b;
+    color: #d4af37;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.riderCategoryBtn.active {
+    background: #d4af37;
+    color: #080f1c;
+    box-shadow: 0 0 12px rgba(212,175,55,0.35);
+}
+
+.riderCategoryPanel {
+    padding: 20px;
+    margin-top: 15px;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    background: #101827;
+}
+
+@media (max-width: 600px) {
+    .rider-category-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+<h1>🍽️ TASTY HAVEN ADMIN</h1>
+
+<!-- ADMIN LOGIN -->
+
+<div class="box" id="loginSection">
+
+    <h2>Admin Login</h2>
+
+    <input type="email" id="adminEmail" placeholder="Admin Email">
+
+    <input type="password" id="adminPassword" placeholder="Admin Password">
+
+    <label style="
+        display:flex;
+        align-items:center;
+        gap:8px;
+        margin:12px 0 18px;
+        color:#d4af37;
+        cursor:pointer;
+    ">
+        <input type="checkbox" id="adminRememberMe" style="width:auto;">
+        Remember Me
+    </label>
+
+    <button type="button" id="loginButton">Login</button>
+
+    <p id="message"></p>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="dashboard" class="hidden">
+
+    <div class="box" id="adminMenu">
+
+        <h2>Admin Menu</h2>
+
+        <button id="showOrders">📦 Customer Orders</button>
+        <button id="showReservations">📅 Booking Reservations</button>
+        <button id="showFoods">🍽️ Food Availability</button>
+        <button id="showRiders">🏍️ Rider Registrations</button>
+
+    </div>
+
+    <!-- ORDERS -->
+
+    <div class="box hidden" id="ordersSection">
+
+        <button class="backToAdmin">⬅ Back to Admin Menu</button>
+
+        <h2>Customer Orders</h2>
+
+        <div id="ordersList">Loading orders...</div>
+
+    </div>
+
+    <!-- RESERVATIONS -->
+
+    <div class="box hidden" id="reservationsSection">
+
+        <button class="backToAdmin">⬅ Back to Admin Menu</button>
+
+        <h2>Table Reservations</h2>
+
+        <div id="reservationsList">Loading reservations...</div>
+
+    </div>
+
+    <!-- FOOD AVAILABILITY -->
+
+    <div class="box hidden" id="foodsSection">
+
+        <button class="backToAdmin">⬅ Back to Admin Menu</button>
+
+        <h2>🍽️ Food Availability Management</h2>
+
+        <p>Choose which foods customers can order.</p>
+
+        <div id="foodsList">Loading food menu...</div>
+
+    </div>
+
+    <!-- RIDER MANAGEMENT -->
+
+    <div class="box hidden" id="ridersSection">
+
+        <button class="backToAdmin">⬅ Back to Admin Menu</button>
+
+        <h2>🏍️ Rider Registrations</h2>
+
+        <p>Review and approve new delivery rider applications.</p>
+
+        <div id="ridersList">Loading rider applications...</div>
+
+        <hr style="margin:30px 0;">
+
+        <h2>📊 RIDER DAILY MANAGEMENT</h2>
+
+<p>Manage rider duties, outstanding payments and completed payments.</p>
+
+<div class="rider-category-buttons">
+
+    <button type="button" class="riderCategoryBtn active"
+        data-category="ridersOnDutyPanel">
+        🟢 ON DUTY
+    </button>
+
+    <button type="button" class="riderCategoryBtn"
+        data-category="ridersAwaitingPanel">
+        🟠 AWAITING PAYMENT
+    </button>
+
+    <button type="button" class="riderCategoryBtn"
+        data-category="ridersPaidPanel">
+        🔵 PAID
+    </button>
+
+</div>
+
+<div id="ridersOnDutyPanel" class="riderCategoryPanel">
+    <h3>🟢 Riders Still on Duty</h3>
+    <div id="ridersOnDuty">Loading...</div>
+</div>
+
+<div id="ridersAwaitingPanel" class="riderCategoryPanel hidden">
+    <h3>🟠 Checked Out — Awaiting Payment</h3>
+    <div id="ridersAwaitingPayment">Loading...</div>
+</div>
+
+<div id="ridersPaidPanel" class="riderCategoryPanel hidden">
+    <h3>🔵 Riders Already Paid</h3>
+    <div id="ridersPaid">Loading...</div>
+</div>
+
+</div>
+
+<!-- FIREBASE JAVASCRIPT -->
+
+<script type="module">
+
+import { db, auth } from "./firebase.js";
+
+import {
+    signInWithEmailAndPassword,
+    signOut,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    collection,
+    getDocs,
+    getDoc,
+    doc,
+    updateDoc,
+    setDoc,
+    deleteDoc,
+    serverTimestamp,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const ADMIN_UID = "YCa8O0lX0JgPIb6G0QbBEmfHoSr1";
+
+const ADMIN_SESSION_KEY = "tastyHavenAdminExpiresAt";
+const FIVE_HOURS = 5 * 60 * 60 * 1000;
+
+let adminExpiryTimer;
+let stopRiderReportListener = null;
+let reportLoading = false;
+
+
+// HTML ELEMENTS
+
+const loginButton = document.getElementById("loginButton");
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+const adminMenu = document.getElementById("adminMenu");
+
+const ordersSection = document.getElementById("ordersSection");
+const reservationsSection = document.getElementById("reservationsSection");
+const foodsSection = document.getElementById("foodsSection");
+const ridersSection = document.getElementById("ridersSection");
+
+
+// LAGOS DATE HELPER
+
+function getLagosDate(value) {
+    if (!value) return "";
+
+    let date;
+
+    if (typeof value.toDate === "function") {
+        date = value.toDate();
+    } else if (value instanceof Date) {
+        date = value;
+    } else {
+        date = new Date(value);
+    }
+
+    if (isNaN(date.getTime())) return "";
+
+    const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Lagos",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(date);
+
+    const year = parts.find(p => p.type === "year").value;
+    const month = parts.find(p => p.type === "month").value;
+    const day = parts.find(p => p.type === "day").value;
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// ADMIN LOGIN RESTORATION
+
+onAuthStateChanged(auth, async (user) => {
+
+    clearTimeout(adminExpiryTimer);
+
+    if (user && user.uid === ADMIN_UID) {
+
+        let expiresAt = Number(
+            localStorage.getItem(ADMIN_SESSION_KEY)
+        );
+
+        if (!expiresAt) {
+            expiresAt = Date.now() + FIVE_HOURS;
+            localStorage.setItem(ADMIN_SESSION_KEY, expiresAt);
+        }
+
+        if (Date.now() >= expiresAt) {
+
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+
+            await signOut(auth);
+
+            message.textContent =
+                "Your 5-hour session has expired. Please log in again.";
+
+            return;
+        }
+
+        loginSection.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        adminExpiryTimer = setTimeout(async () => {
+
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+
+            stopRiderReportListener?.();
+            stopRiderReportListener = null;
+
+            await signOut(auth);
+
+            message.textContent =
+                "Your 5-hour session has expired. Please log in again.";
+
+        }, expiresAt - Date.now());
+
+    } else {
+
+        stopRiderReportListener?.();
+        stopRiderReportListener = null;
+
+        loginSection.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+
+    }
+
+});
+
+
+// STOP LIVE RIDER UPDATES WHEN LEAVING RIDER SECTION
+
+function stopRiderUpdates() {
+
+    if (stopRiderReportListener) {
+        stopRiderReportListener();
+        stopRiderReportListener = null;
+    }
+
+}
+
+
+// START LIVE RIDER UPDATES
+
+function startRiderUpdates() {
+
+    stopRiderUpdates();
+
+    stopRiderReportListener = onSnapshot(
+        collection(db, "riders"),
+
+        () => {
+
+            if (!ridersSection.classList.contains("hidden")) {
+                loadRiderDailyReports();
+            }
+
+        },
+
+        error => {
+            console.error("LIVE RIDER UPDATE ERROR:", error);
+        }
+    );
+
+}
+
+// RIDER CATEGORY BUTTONS
+
+const riderCategoryButtons =
+    document.querySelectorAll(".riderCategoryBtn");
+
+const riderCategoryPanels =
+    document.querySelectorAll(".riderCategoryPanel");
+
+riderCategoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.category;
+
+        riderCategoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        riderCategoryPanels.forEach(panel => {
+            panel.classList.add("hidden");
+        });
+
+        button.classList.add("active");
+
+        document.getElementById(selectedCategory)
+            .classList.remove("hidden");
+
+    });
+
+});
+
+
+// NAVIGATION
+
+document.getElementById("showOrders").addEventListener("click", async () => {
+
+    stopRiderUpdates();
+
+    adminMenu.classList.add("hidden");
+
+    ordersSection.classList.remove("hidden");
+    reservationsSection.classList.add("hidden");
+    foodsSection.classList.add("hidden");
+    ridersSection.classList.add("hidden");
+
+    await loadOrders();
+
+});
+
+
+document.getElementById("showReservations").addEventListener("click", async () => {
+
+    stopRiderUpdates();
+
+    adminMenu.classList.add("hidden");
+
+    reservationsSection.classList.remove("hidden");
+    ordersSection.classList.add("hidden");
+    foodsSection.classList.add("hidden");
+    ridersSection.classList.add("hidden");
+
+    await loadReservations();
+
+});
+
+
+document.getElementById("showFoods").addEventListener("click", async () => {
+
+    stopRiderUpdates();
+
+    adminMenu.classList.add("hidden");
+
+    foodsSection.classList.remove("hidden");
+    ordersSection.classList.add("hidden");
+    reservationsSection.classList.add("hidden");
+    ridersSection.classList.add("hidden");
+
+    await loadFoodAvailability();
+
+});
+
+
+document.getElementById("showRiders").addEventListener("click", async () => {
+
+    adminMenu.classList.add("hidden");
+
+    ridersSection.classList.remove("hidden");
+
+    ordersSection.classList.add("hidden");
+    reservationsSection.classList.add("hidden");
+    foodsSection.classList.add("hidden");
+
+    await loadRiderApplications();
+
+    await loadRiderDailyReports();
+
+    startRiderUpdates();
+
+});
+
+
+// BACK TO ADMIN MENU
+
+document.querySelectorAll(".backToAdmin").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        stopRiderUpdates();
+
+        ordersSection.classList.add("hidden");
+        reservationsSection.classList.add("hidden");
+        foodsSection.classList.add("hidden");
+        ridersSection.classList.add("hidden");
+
+        adminMenu.classList.remove("hidden");
+
+    });
+
+});
+
+
+// ADMIN LOGIN
+
+loginButton.addEventListener("click", async function() {
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (!email || !password) {
+        message.textContent = "Please enter your email and password.";
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
+    message.textContent = "";
+
+    try {
+
+        const rememberMe =
+            document.getElementById("adminRememberMe").checked;
+
+        await setPersistence(
+            auth,
+            rememberMe
+                ? browserLocalPersistence
+                : browserSessionPersistence
+        );
+
+        const result = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        if (result.user.uid !== ADMIN_UID) {
+
+            await signOut(auth);
+
+            message.textContent =
+                "Access denied. Admin account required.";
+
+            return;
+        }
+
+        const expiresAt = Date.now() + FIVE_HOURS;
+
+        localStorage.setItem(ADMIN_SESSION_KEY, expiresAt);
+
+        clearTimeout(adminExpiryTimer);
+
+        adminExpiryTimer = setTimeout(async () => {
+
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+
+            stopRiderUpdates();
+
+            await signOut(auth);
+
+            message.textContent =
+                "Your 5-hour session has expired. Please log in again.";
+
+        }, FIVE_HOURS);
+
+        loginSection.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+    } catch (error) {
+
+        console.error("ADMIN LOGIN ERROR:", error);
+
+        message.textContent = "Login failed: " + error.message;
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
+
+    }
+
+});
+
+
+// LOAD TABLE RESERVATIONS
+
+async function loadReservations() {
+
+    const reservationsList =
+        document.getElementById("reservationsList");
+
+    reservationsList.textContent = "Loading reservations...";
+
+    try {
+
+        const snapshot = await getDocs(
+            collection(db, "reservations")
+        );
+
+        reservationsList.replaceChildren();
+
+        if (snapshot.empty) {
+            reservationsList.textContent = "No reservations yet.";
+            return;
+        }
+
+        const now = Date.now();
+
+        let visibleReservations = 0;
+
+        snapshot.forEach(reservationDocument => {
+
+            const reservation = reservationDocument.data();
+
+            const reservationDate = reservation.date;
+
+            if (reservationDate) {
+
+                const [year, month, day] = reservationDate
+                    .split("-")
+                    .map(Number);
+
+                const expiryDate = new Date(
+                    year,
+                    month - 1,
+                    day + 2
+                ).getTime();
+
+                if (
+                    Number.isFinite(expiryDate) &&
+                    now >= expiryDate
+                ) {
+                    return;
+                }
+
+            }
+
+            visibleReservations++;
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const details = document.createElement("p");
+
+            details.textContent =
+                "Booking ID: " + reservationDocument.id +
+                " | Name: " + reservation.name +
+                " | Phone: " + reservation.phone +
+                " | Date: " + reservation.date +
+                " | Time: " + reservation.time +
+                " | Guests: " + reservation.guests +
+                " | Status: " + (reservation.status || "Pending");
+
+            const confirmButton = document.createElement("button");
+            confirmButton.textContent = "Confirm Reservation";
+
+            const declineButton = document.createElement("button");
+            declineButton.textContent = "Decline Reservation";
+
+
+            confirmButton.addEventListener("click", async function() {
+
+                try {
+
+                    await updateDoc(
+                        doc(db, "reservations", reservationDocument.id),
+                        { status: "Confirmed" }
+                    );
+
+                    alert("Reservation confirmed successfully!");
+
+                    await loadReservations();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert("Could not confirm reservation: " + error.message);
+
+                }
+
+            });
+
+
+            declineButton.addEventListener("click", async function() {
+
+                try {
+
+                    await updateDoc(
+                        doc(db, "reservations", reservationDocument.id),
+                        { status: "Declined" }
+                    );
+
+                    alert("Reservation declined successfully!");
+
+                    await loadReservations();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert("Could not decline reservation: " + error.message);
+
+                }
+
+            });
+
+
+            card.append(
+                details,
+                confirmButton,
+                declineButton
+            );
+
+            reservationsList.appendChild(card);
+
+        });
+
+
+        if (visibleReservations === 0) {
+            reservationsList.textContent = "No active reservations.";
+        }
+
+    } catch (error) {
+
+        console.error("RESERVATIONS ERROR:", error);
+
+        reservationsList.textContent =
+            "Could not load reservations: " + error.message;
+
+    }
+
+}
+
+
+// LOAD CUSTOMER ORDERS
+console.log("ADMIN UID:", auth.currentUser?.uid);
+
+let activeOrderCategory = "new";
+
+async function loadOrders() {
+
+    const ordersList = document.getElementById("ordersList");
+
+    ordersList.textContent = "Loading orders...";
+
+    try {
+
+        if (!auth.currentUser) {
+  ordersList.textContent = "Please log in first.";
+  return;
+}
+
+        console.log("ADMIN UID:", auth.currentUser?.uid);
+console.log("PROJECT:", db.app.options.projectId);
+
+console.log("AUTH USER:", auth.currentUser);
+console.log("AUTH UID:", auth.currentUser?.uid);
+console.log("DATABASE PROJECT:", db.app.options.projectId);
+
+await auth.currentUser.getIdToken(true);
+
+console.log("TOKEN REFRESHED");
+
+const tokenInfo = await auth.currentUser.getIdTokenResult(true);
+
+console.log("TOKEN UID:", tokenInfo.claims.user_id);
+console.log("TOKEN EMAIL:", tokenInfo.claims.email);
+console.log("TOKEN ISSUED:", tokenInfo.issuedAtTime);
+console.log("FIRESTORE PROJECT:", db.app.options.projectId);
+
+const snapshot = await getDocs(collection(db, "orders"));
+
+        const now = Date.now();
+        const fortyEightHours = 48 * 60 * 60 * 1000;
+
+        const allOrders = [];
+
+        snapshot.docs.forEach(orderDocument => {
+
+            const order = orderDocument.data();
+
+            const orderDate = order.createdAt?.toDate
+                ? order.createdAt.toDate().getTime()
+                : new Date(order.createdAt).getTime();
+
+            if (
+                !Number.isFinite(orderDate) ||
+                now - orderDate >= fortyEightHours
+            ) return;
+
+            if (order.orderDecision === "rejected") return;
+
+            let category = "new";
+
+            if (
+                order.status === "Delivered" ||
+                order.status === "Collected"
+            ) {
+                category = "delivered";
+            }
+            else if (
+                order.orderDecision === "accepted" ||
+                order.paymentStatus === "Paid"
+            ) {
+                category = "accepted";
+            }
+
+            allOrders.push({
+                id: orderDocument.id,
+                data: order,
+                category: category
+            });
+
+        });
+
+
+        ordersList.replaceChildren();
+
+
+        // CATEGORY BUTTONS
+
+        const categories = [
+            { id: "new", name: "NEW ORDERS" },
+            { id: "accepted", name: "ACCEPTED ORDERS" },
+            { id: "delivered", name: "DELIVERED ORDERS" }
+        ];
+
+        const buttonContainer = document.createElement("div");
+
+        buttonContainer.style.display = "flex";
+        buttonContainer.style.flexWrap = "wrap";
+        buttonContainer.style.gap = "10px";
+        buttonContainer.style.marginBottom = "20px";
+
+        categories.forEach(category => {
+
+            const count = allOrders.filter(
+                order => order.category === category.id
+            ).length;
+
+            const button = document.createElement("button");
+
+            button.textContent = category.name + " (" + count + ")";
+
+            button.style.padding = "12px 18px";
+            button.style.borderRadius = "8px";
+            button.style.cursor = "pointer";
+            button.style.fontWeight = "bold";
+
+            button.style.background =
+                activeOrderCategory === category.id
+                    ? "#d4af37"
+                    : "#172235";
+
+            button.style.color =
+                activeOrderCategory === category.id
+                    ? "#000"
+                    : "#fff";
+
+            button.addEventListener("click", () => {
+
+                activeOrderCategory = category.id;
+
+                loadOrders();
+
+            });
+
+            buttonContainer.appendChild(button);
+
+        });
+
+        ordersList.appendChild(buttonContainer);
+
+
+        // ORDERS DISPLAY AREA
+
+        const displayArea = document.createElement("div");
+
+        ordersList.appendChild(displayArea);
+
+
+        const selectedOrders = allOrders.filter(
+            order => order.category === activeOrderCategory
+        );
+
+
+        if (selectedOrders.length === 0) {
+
+            displayArea.textContent =
+                activeOrderCategory === "new"
+                    ? "No new orders waiting for acceptance."
+                    : activeOrderCategory === "accepted"
+                    ? "No accepted orders yet."
+                    : "No delivered orders yet.";
+
+            return;
+
+        }
+
+
+        // DISPLAY ORDERS
+
+        for (const orderItem of selectedOrders) {
+
+            const order = orderItem.data;
+            const orderId = orderItem.id;
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            const title = document.createElement("h3");
+
+            title.textContent = order.customerName || "Customer";
+
+
+            const summary = document.createElement("p");
+
+            summary.textContent =
+                "Order ID: " + orderId +
+                " | Total: ₦" +
+                Number(order.total || 0).toLocaleString("en-NG") +
+                " | Status: " + (order.status || "Pending");
+
+
+            // VIEW DETAILS
+
+            const details = document.createElement("details");
+
+            const summaryButton = document.createElement("summary");
+
+            summaryButton.textContent = "VIEW DETAILS";
+
+            summaryButton.style.cursor = "pointer";
+            summaryButton.style.color = "#d4af37";
+            summaryButton.style.fontWeight = "bold";
+            summaryButton.style.margin = "15px 0";
+
+            details.appendChild(summaryButton);
+
+            const detailContent = document.createElement("div");
+
+
+            function addDetail(text) {
+
+                const p = document.createElement("p");
+
+                p.textContent = text;
+
+                detailContent.appendChild(p);
+
+            }
+
+
+            addDetail("Phone: " + (order.customerPhone || "Not provided"));
+
+            addDetail("Method: " + (order.deliveryMethod || "Not specified"));
+
+            addDetail("Address: " + (order.customerAddress || "Not required"));
+
+            addDetail("Payment: " + (order.paymentStatus || "Unknown"));
+
+            if (order.deliveryMethod === "Pickup") {
+                addDetail("Pickup PIN: " + (order.pickupPIN || "Not generated"));
+            }
+
+            addDetail("FOOD ORDERED:");
+
+            (order.items || []).forEach(item => {
+
+                addDetail(
+                    item.name + " × " + item.quantity +
+                    " — ₦" +
+                    (Number(item.price || 0) * Number(item.quantity || 0))
+                        .toLocaleString("en-NG")
+                );
+
+            });
+
+            addDetail(
+                "Subtotal: ₦" +
+                Number(order.subtotal || 0).toLocaleString("en-NG")
+            );
+
+            addDetail(
+                "Delivery Fee: ₦" +
+                Number(order.deliveryFee || 0).toLocaleString("en-NG")
+            );
+
+            addDetail(
+                "TOTAL: ₦" +
+                Number(order.total || 0).toLocaleString("en-NG")
+            );
+
+
+            // NEW ORDERS: ACCEPT OR REJECT
+
+            if (orderItem.category === "new") {
+
+                const acceptButton = document.createElement("button");
+
+                acceptButton.textContent = "ACCEPT ORDER";
+
+                acceptButton.style.background = "#16803c";
+                acceptButton.style.color = "white";
+                acceptButton.style.margin = "8px";
+
+
+                acceptButton.addEventListener("click", async () => {
+
+                    const confirmed = confirm(
+                        "Have you confirmed that this customer's money entered your OPay account?"
+                    );
+
+                    if (!confirmed) return;
+
+                    try {
+
+                        await updateDoc(doc(db, "orders", orderId), {
+
+                            orderDecision: "accepted",
+                            paymentStatus: "Paid",
+                            status: "Pending",
+                            acceptedAt: serverTimestamp()
+
+                        });
+
+                        alert("Order accepted! It has moved to Accepted Orders.");
+
+                        activeOrderCategory = "accepted";
+
+                        await loadOrders();
+
+                    } catch (error) {
+
+                        alert("Could not accept order: " + error.message);
+
+                    }
+
+                });
+
+
+                const rejectButton = document.createElement("button");
+
+                rejectButton.textContent = "REJECT ORDER";
+
+                rejectButton.style.background = "#a52222";
+                rejectButton.style.color = "white";
+                rejectButton.style.margin = "8px";
+
+
+                rejectButton.addEventListener("click", async () => {
+
+                    if (!confirm("Are you sure you want to reject this order?")) {
+                        return;
+                    }
+
+                    try {
+
+                        await updateDoc(doc(db, "orders", orderId), {
+
+                            orderDecision: "rejected",
+                            status: "Rejected",
+                            rejectedAt: serverTimestamp()
+
+                        });
+
+                        alert("Order rejected.");
+
+                        await loadOrders();
+
+                    } catch (error) {
+
+                        alert("Could not reject order: " + error.message);
+
+                    }
+
+                });
+
+
+                detailContent.append(acceptButton, rejectButton);
+
+            }
+
+
+            // ACCEPTED ORDERS: UPDATE STATUS
+
+            if (orderItem.category === "accepted") {
+
+                const select = document.createElement("select");
+
+                const statuses = [
+                    "Pending",
+                    "Preparing",
+                    "Ready",
+                    "On the Way",
+                    "Delivered",
+                    "Collected"
+                ];
+
+                statuses.forEach(status => {
+
+                    const option = document.createElement("option");
+
+                    option.value = status;
+                    option.textContent = status;
+
+                    select.appendChild(option);
+
+                });
+
+                select.value = order.status || "Pending";
+
+
+                const updateButton = document.createElement("button");
+
+                updateButton.textContent = "UPDATE ORDER STATUS";
+
+
+                updateButton.addEventListener("click", async () => {
+
+                    if (select.value === "Collected") {
+
+                        if (order.deliveryMethod !== "Pickup") {
+
+                            alert("Only pickup orders can be marked as collected.");
+
+                            return;
+
+                        }
+
+                        const enteredPIN = prompt(
+                            "Enter the customer's 6-digit pickup PIN:"
+                        );
+
+                        if (enteredPIN !== order.pickupPIN) {
+
+                            alert("Incorrect pickup PIN.");
+
+                            return;
+
+                        }
+
+                    }
+
+
+                    try {
+
+                        await updateDoc(doc(db, "orders", orderId), {
+
+                            status: select.value,
+
+                            deliveredAt: select.value === "Delivered"
+                                ? Date.now()
+                                : null
+
+                        });
+
+                        // PUBLISH OR REMOVE AVAILABLE DELIVERY
+
+const availableDeliveryRef = doc(
+    db,
+    "availableDeliveries",
+    orderId
+);
+
+if (
+    select.value === "Ready" &&
+    order.deliveryMethod === "Home Delivery" &&
+    order.orderDecision === "accepted" &&
+    order.paymentStatus === "Paid" &&
+    !order.riderUid
+) {
+
+    // SHOW ONLY A GENERAL DELIVERY AREA
+   const generalArea = order.customerAddress || order.deliveryAddress || order.address || "Address not provided";
+
+    await setDoc(availableDeliveryRef, {
+
+        orderId: orderId,
+
+generalArea: generalArea,
+
+deliveryLatitude: order.deliveryLatitude ?? null,
+
+deliveryLongitude: order.deliveryLongitude ?? null,
+
+deliveryDistanceKm: Number(order.deliveryDistanceKm || 0),
+
+        deliveryFee: Number(order.deliveryFee || 0),
+
+        riderEarning: Number(order.riderEarning || 0),
+
+        requiredVehicleType: order.requiredVehicleType || "",
+
+        createdAt: serverTimestamp(),
+
+        status: "available"
+
+    });
+
+} else {
+
+    await deleteDoc(availableDeliveryRef);
+
+}
+
+                        alert("Order status updated!");
+
+                        if (
+                            select.value === "Delivered" ||
+                            select.value === "Collected"
+                        ) {
+                            activeOrderCategory = "delivered";
+                        }
+
+                        await loadOrders();
+
+                    } catch (error) {
+
+                        alert("Could not update order: " + error.message);
+
+                    }
+
+                });
+
+
+                detailContent.append(select, updateButton);
+
+
+                // RIDER ASSIGNMENT
+
+if (
+    order.deliveryMethod === "Home Delivery" &&
+    order.status === "Ready"
+) {
+    const riderSection = document.createElement("div");
+
+    riderSection.style.marginTop = "15px";
+
+    const riderTitle = document.createElement("h4");
+    riderTitle.textContent = "🏍️ Assign Delivery Rider";
+
+    const riderSelect = document.createElement("select");
+
+    riderSelect.style.width = "100%";
+    riderSelect.style.padding = "12px";
+
+    riderSelect.innerHTML =
+        `<option value="">Loading approved riders...</option>`;
+
+    const assignButton = document.createElement("button");
+
+    assignButton.textContent = order.riderUid
+        ? "REASSIGN RIDER"
+        : "ASSIGN RIDER";
+
+    riderSection.append(
+        riderTitle,
+        riderSelect,
+        assignButton
+    );
+
+    detailContent.appendChild(riderSection);
+
+    let approvedRiders = [];
+
+    try {
+
+        const ridersSnapshot = await getDocs(
+            collection(db, "riders")
+        );
+
+        approvedRiders = ridersSnapshot.docs
+            .map(riderDoc => ({
+                id: riderDoc.id,
+                ...riderDoc.data()
+            }))
+            .filter(rider => rider.status === "approved");
+
+        riderSelect.innerHTML =
+            `<option value="">Select a rider</option>`;
+
+        approvedRiders.forEach(rider => {
+
+            const option = document.createElement("option");
+
+            option.value = rider.id;
+
+            option.textContent =
+                (rider.name || "Unnamed Rider") +
+                " | " + (rider.phone || "No phone") +
+                " | " + (rider.vehicleType || "Vehicle not specified");
+
+            if (rider.id === order.riderUid) {
+                option.selected = true;
+            }
+
+            riderSelect.appendChild(option);
+
+        });
+
+        if (approvedRiders.length === 0) {
+
+            riderSelect.innerHTML =
+                `<option value="">No approved riders found</option>`;
+
+        }
+
+    } catch (error) {
+
+        console.error("RIDERS LOADING ERROR:", error);
+
+        riderSelect.innerHTML =
+            `<option value="">Could not load riders</option>`;
+
+    }
+
+
+    // ASSIGN SELECTED RIDER
+
+    assignButton.addEventListener("click", async () => {
+
+        const selectedRider = approvedRiders.find(
+            rider => rider.id === riderSelect.value
+        );
+
+        if (!selectedRider) {
+            alert("Please select an approved rider.");
+            return;
+        }
+
+        if (!confirm(
+            "Assign this delivery to " +
+            selectedRider.name + "?"
+        )) {
+            return;
+        }
+
+        assignButton.disabled = true;
+        assignButton.textContent = "ASSIGNING...";
+
+        try {
+
+            await updateDoc(
+                doc(db, "orders", orderId),
+                {
+                    riderUid: selectedRider.id,
+                    riderName: selectedRider.name || "",
+                    riderPhone: selectedRider.phone || "",
+                    riderVehicleType: selectedRider.vehicleType || ""
+                }
+            );
+
+            // REMOVE FROM AVAILABLE ORDERS
+
+            await deleteDoc(
+                doc(db, "availableDeliveries", orderId)
+            );
+
+            alert(
+                "Delivery successfully assigned to " +
+                selectedRider.name
+            );
+
+            await loadOrders();
+
+        } catch (error) {
+
+            console.error("RIDER ASSIGNMENT ERROR:", error);
+
+            alert(
+                "Could not assign rider: " + error.message
+            );
+
+            assignButton.disabled = false;
+            assignButton.textContent = "ASSIGN RIDER";
+
+        }
+
+    });
+
+}
+
+
+// ADD ORDER DETAILS TO THE CARD
+
+details.appendChild(detailContent);
+
+card.append(
+    title,
+    summary,
+    details
+);
+
+displayArea.appendChild(card);
+
+            } // END ACCEPTED ORDERS SECTION
+
+        } // END ORDERS DISPLAY LOOP
+
+    } catch (error) {
+
+        console.error("ORDERS ERROR:", error);
+
+        ordersList.textContent =
+            "Could not load orders: " + error.message;
+
+    }
+
+} // END LOAD ORDERS
+
+// LOAD RIDER APPLICATIONS
+
+async function loadRiderApplications() {
+
+    const ridersList = document.getElementById("ridersList");
+
+    ridersList.textContent = "Loading rider applications...";
+
+    try {
+
+        const snapshot = await getDocs(collection(db, "riders"));
+
+        ridersList.replaceChildren();
+
+        const pendingRiders = snapshot.docs.filter(
+            riderDocument => riderDocument.data().status === "pending"
+        );
+
+        if (pendingRiders.length === 0) {
+            ridersList.textContent = "No pending rider applications.";
+            return;
+        }
+
+        pendingRiders.forEach(riderDocument => {
+
+            const rider = riderDocument.data();
+
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const details = document.createElement("p");
+
+            details.textContent =
+                "Name: " + rider.name +
+                " | Email: " + rider.email +
+                " | Phone: " + rider.phone +
+                " | Address: " + rider.address +
+                " | Vehicle: " + rider.vehicleType +
+                " | Motorcycle Number: " + (rider.bikeNumber || "Not applicable") +
+                " | Account Name: " + rider.accountName +
+                " | Account Number: " + rider.accountNumber +
+                " | Bank: " + rider.bankName;
+
+            const approveButton = document.createElement("button");
+            approveButton.textContent = "Approve Rider";
+
+            const rejectButton = document.createElement("button");
+            rejectButton.textContent = "Reject Application";
+
+
+            approveButton.addEventListener("click", async () => {
+
+                if (!confirm("Approve this rider application?")) return;
+
+                approveButton.disabled = true;
+
+                try {
+
+                    await updateDoc(
+                        doc(db, "riders", riderDocument.id),
+                        { status: "approved" }
+                    );
+
+                    alert("Rider approved successfully!");
+
+                    await loadRiderApplications();
+
+                } catch (error) {
+
+                    alert("Could not approve rider: " + error.message);
+
+                    approveButton.disabled = false;
+
+                }
+
+            });
+
+
+            rejectButton.addEventListener("click", async () => {
+
+                if (!confirm("Reject this rider application?")) return;
+
+                rejectButton.disabled = true;
+
+                try {
+
+                    await updateDoc(
+                        doc(db, "riders", riderDocument.id),
+                        { status: "rejected" }
+                    );
+
+                    alert("Rider application rejected.");
+
+                    await loadRiderApplications();
+
+                } catch (error) {
+
+                    alert("Could not reject application: " + error.message);
+
+                    rejectButton.disabled = false;
+
+                }
+
+            });
+
+
+            card.append(details, approveButton, rejectButton);
+
+            ridersList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("RIDER APPLICATION ERROR:", error);
+
+        ridersList.textContent =
+            "Could not load rider applications: " + error.message;
+
+    }
+
+}
+
+
+// RIDER DAILY MANAGEMENT
+
+async function loadRiderDailyReports() {
+
+    // Prevent overlapping report requests.
+
+    if (reportLoading) return;
+
+    reportLoading = true;
+
+    const onDutyBox = document.getElementById("ridersOnDuty");
+    const awaitingBox = document.getElementById("ridersAwaitingPayment");
+    const paidBox = document.getElementById("ridersPaid");
+
+    onDutyBox.textContent = "Loading...";
+    awaitingBox.textContent = "Loading...";
+    paidBox.textContent = "Loading...";
+
+    try {
+
+        const today = getLagosDate(new Date());
+
+        const [
+            ordersSnapshot,
+            ridersSnapshot,
+            paymentsSnapshot
+        ] = await Promise.all([
+
+            getDocs(collection(db, "orders")),
+            getDocs(collection(db, "riders")),
+            getDocs(collection(db, "riderDailyPayments"))
+
+        ]);
+
+
+        const reports = {};
+        const paidRiders = {};
+
+
+        // LOAD APPROVED RIDERS
+
+        ridersSnapshot.forEach(riderDoc => {
+
+            const rider = riderDoc.data();
+
+            if (rider.status !== "approved") return;
+
+            reports[riderDoc.id] = {
+
+                uid: riderDoc.id,
+
+                name: rider.name || "Unknown Rider",
+
+                phone: rider.phone || "",
+
+                accountName: rider.accountName || "",
+
+                accountNumber: rider.accountNumber || "",
+
+                bankName: rider.bankName || "",
+
+                deliveries: 0,
+
+                customers: new Set(),
+
+                earnings: 0,
+
+                checkedOut: getLagosDate(rider.checkedOutAt) === today
+
+            };
+
+        });
+
+
+        // CALCULATE TODAY'S DELIVERIES
+
+        ordersSnapshot.forEach(orderDoc => {
+
+            const order = orderDoc.data();
+
+            if (
+                order.status !== "Delivered" ||
+                !order.riderUid ||
+                !reports[order.riderUid] ||
+                !order.deliveredAt
+            ) {
+                return;
+            }
+
+            const deliveryDate = getLagosDate(order.deliveredAt);
+
+            if (deliveryDate !== today) return;
+
+            const report = reports[order.riderUid];
+
+            report.deliveries++;
+
+            if (order.customerUid) {
+                report.customers.add(order.customerUid);
+            }
+
+            report.earnings += Number(order.riderEarning || 0);
+
+        });
+
+
+        // FIND RIDERS ALREADY PAID TODAY
+
+        paymentsSnapshot.forEach(paymentDoc => {
+
+            const payment = paymentDoc.data();
+
+            if (
+                payment.date === today &&
+                payment.status === "Paid" &&
+                payment.riderUid
+            ) {
+
+                paidRiders[payment.riderUid] = payment;
+
+            }
+
+        });
+
+
+        // CLEAR THE THREE CATEGORIES
+
+        onDutyBox.replaceChildren();
+        awaitingBox.replaceChildren();
+        paidBox.replaceChildren();
+
+
+        function addMessage(box, text) {
+
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = text;
+
+            box.appendChild(paragraph);
+
+        }
+
+
+        function createCard(title, details) {
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent = title;
+
+            card.appendChild(heading);
+
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = details;
+
+            card.appendChild(paragraph);
+
+            return card;
+
+        }
+
+
+        let onDutyCount = 0;
+        let awaitingCount = 0;
+        let paidCount = 0;
+
+
+        // DISPLAY RIDERS IN THE CORRECT CATEGORY
+
+        Object.values(reports).forEach(report => {
+
+            const payment = paidRiders[report.uid];
+
+            const details =
+                "Phone: " + report.phone +
+                " | Deliveries: " + report.deliveries +
+                " | Customers: " + report.customers.size +
+                " | Earnings: ₦" +
+                report.earnings.toLocaleString("en-NG");
+
+
+            // ALREADY PAID
+
+            if (payment) {
+
+                paidCount++;
+
+                const card = createCard(
+
+                    "✅ " + report.name,
+
+                    details +
+                    " | Amount Paid: ₦" +
+                    Number(payment.amount || 0).toLocaleString("en-NG") +
+                    " | Account: " + report.accountName +
+                    " | Bank: " + report.bankName +
+                    " | Account Number: " + report.accountNumber +
+                    " | Payment Status: PAID"
+
+                );
+
+                paidBox.appendChild(card);
+
+                return;
+
+            }
+
+
+            // CHECKED OUT — AWAITING PAYMENT
+
+            if (report.checkedOut) {
+
+                awaitingCount++;
+
+                const card = createCard(
+
+                    "🟠 " + report.name,
+
+                    details +
+                    " | Account Name: " + report.accountName +
+                    " | Bank: " + report.bankName +
+                    " | Account Number: " + report.accountNumber +
+                    " | Amount Owed: ₦" +
+                    report.earnings.toLocaleString("en-NG")
+
+                );
+
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+
+                button.textContent = "MARK AS PAID";
+
+                button.disabled = report.earnings <= 0;
+
+
+                button.addEventListener("click", async () => {
+
+                    const confirmed = confirm(
+
+                        "Have you transferred ₦" +
+                        report.earnings.toLocaleString("en-NG") +
+                        " to " + report.name + "?"
+
+                    );
+
+                    if (!confirmed) return;
+
+                    button.disabled = true;
+
+                    button.textContent = "Saving payment...";
+
+                    try {
+
+                        const paymentId = report.uid + "_" + today;
+
+                        const paymentRef = doc(
+                            db,
+                            "riderDailyPayments",
+                            paymentId
+                        );
+
+                        const existingPayment = await getDoc(paymentRef);
+
+                        if (existingPayment.exists()) {
+
+                            alert(
+                                "This rider has already been marked as paid today."
+                            );
+
+                            await loadRiderDailyReports();
+
+                            return;
+
+                        }
+
+
+                        await setDoc(paymentRef, {
+
+                            riderUid: report.uid,
+
+                            riderName: report.name,
+
+                            date: today,
+
+                            deliveryCount: report.deliveries,
+
+                            customerCount: report.customers.size,
+
+                            amount: report.earnings,
+
+                            status: "Paid",
+
+                            paidAt: serverTimestamp()
+
+                        });
+
+
+                        alert("Payment successfully recorded!");
+
+                        await loadRiderDailyReports();
+
+                    } catch (error) {
+
+                        alert(
+                            "Could not save payment: " + error.message
+                        );
+
+                        button.disabled = false;
+
+                        button.textContent = "MARK AS PAID";
+
+                    }
+
+                });
+
+
+                card.appendChild(button);
+
+                awaitingBox.appendChild(card);
+
+                return;
+
+            }
+
+
+            // STILL ON DUTY
+
+            onDutyCount++;
+
+            onDutyBox.appendChild(
+
+                createCard(
+
+                    "🟢 " + report.name,
+
+                    details + " | Status: ON DUTY"
+
+                )
+
+            );
+
+        });
+
+
+        if (onDutyCount === 0) {
+            addMessage(onDutyBox, "No riders currently on duty.");
+        }
+
+        if (awaitingCount === 0) {
+            addMessage(awaitingBox, "No outstanding rider payments.");
+        }
+
+        if (paidCount === 0) {
+            addMessage(paidBox, "No riders have been paid today.");
+        }
+
+
+    } catch (error) {
+
+        console.error("RIDER DAILY MANAGEMENT ERROR:", error);
+
+        onDutyBox.textContent =
+            "Could not load: " + error.message;
+
+        awaitingBox.textContent =
+            "Could not load: " + error.message;
+
+        paidBox.textContent =
+            "Could not load: " + error.message;
+
+    } finally {
+
+        reportLoading = false;
+
+    }
+
+}
+
+
+// FOOD AVAILABILITY MANAGEMENT
+
+async function loadFoodAvailability() {
+
+    const foodsList = document.getElementById("foodsList");
+
+    foodsList.textContent = "Loading food menu...";
+
+    const foods = [
+
+        "Jollof Rice",
+        "Fried Rice",
+        "White Rice & Stew",
+        "Coconut Rice",
+        "Ofada Rice",
+        "Rice & Beans",
+        "Egusi Soup",
+        "Efo Riro",
+        "Okra Soup",
+        "Goat Meat Pepper Soup",
+        "Beef Suya",
+        "Puff Puff",
+        "Meat Pie",
+        "Zobo Drink",
+        "Chapman"
+
+    ];
+
+
+    try {
+
+        const snapshot = await getDocs(
+            collection(db, "foodAvailability")
+        );
+
+        const availability = {};
+
+        snapshot.forEach(foodDocument => {
+
+            availability[foodDocument.id] =
+                foodDocument.data().available;
+
+        });
+
+
+        foodsList.replaceChildren();
+
+
+        foods.forEach(food => {
+
+            const foodId = food.toLowerCase()
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_|_$/g, "");
+
+            const available = availability[foodId] !== false;
+
+            const card = document.createElement("div");
+
+            card.className = "card";
+
+            const name = document.createElement("h3");
+
+            name.textContent = food;
+
+            const status = document.createElement("p");
+
+            status.textContent = available
+                ? "🟢 Available"
+                : "🔴 Unavailable";
+
+            const button = document.createElement("button");
+
+            button.textContent = available
+                ? "Make Unavailable"
+                : "Make Available";
+
+
+            button.addEventListener("click", async function() {
+
+                button.disabled = true;
+
+                try {
+
+                    await setDoc(
+
+                        doc(db, "foodAvailability", foodId),
+
+                        {
+                            name: food,
+                            available: !available
+                        },
+
+                        { merge: true }
+
+                    );
+
+                    await loadFoodAvailability();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert(
+                        "Could not update food availability: " + error.message
+                    );
+
+                    button.disabled = false;
+
+                }
+
+            });
+
+
+            card.append(name, status, button);
+
+            foodsList.appendChild(card);
+
+        });
+
+
+    } catch (error) {
+
+        console.error("FOOD AVAILABILITY ERROR:", error);
+
+        foodsList.textContent =
+            "Could not load food availability: " + error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

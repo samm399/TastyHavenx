@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Haven - Welcome</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #101827, #30200e);
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .welcome-box {
+            background: #182334;
+            padding: 35px;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #d6a84f;
+        }
+
+        h1 {
+            color: #d6a84f;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #d6a84f;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f0c76c;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* ACCOUNT SELECTION SCREEN */
+
+#accountScreen {
+    animation: accountFade .6s ease;
+}
+
+#accountScreen h3 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+#accountScreen p {
+    color: #bbb;
+}
+
+#savedAccounts {
+    margin: 25px 0;
+}
+
+.saved-account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 15px;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 18px;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.saved-account:hover {
+    border-color: #d4af37;
+    transform: translateY(-3px);
+}
+
+.account-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    background: #bd593e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.account-details {
+    flex: 1;
+    overflow: hidden;
+}
+
+.account-details strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.account-details small {
+    color: #aaa;
+}
+
+.account-arrow {
+    font-size: 25px;
+}
+
+#addAccountButton {
+    width: 100%;
+    padding: 17px;
+    border-radius: 15px;
+    background: #252525;
+    border: 1px solid #444;
+    color: white;
+    font-weight: bold;
+}
+
+#addAccountButton:hover {
+    border-color: #d4af37;
+    background: #333;
+}
+
+#backToAccounts {
+    margin-top: 12px;
+}
+
+@keyframes accountFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+
+<link rel="stylesheet" href="loading.css">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+<div class="welcome-box">
+
+    <h1>🍽️ Tasty Haven</h1>
+
+    <!-- ACCOUNT SELECTION SCREEN -->
+    <div id="accountScreen" style="display:none;">
+
+        <h3>Welcome back!</h3>
+
+        <p>Choose an account to continue to Tasty Haven.</p>
+
+        <div id="savedAccounts"></div>
+
+        <p>OR</p>
+
+        <button id="addAccountButton">
+            ＋ Add another account
+        </button>
+
+    </div>
+
+
+    <!-- LOGIN AND REGISTRATION SCREEN -->
+    <div id="authScreen">
+
+        <h3>Welcome to Tasty Haven!</h3>
+
+        <p>Enter your Gmail to continue.</p>
+
+        <input type="email" id="email" placeholder="Your Gmail address">
+
+        <input type="password" id="password" placeholder="Create or enter password">
+
+        <button id="registerButton">Create Account</button>
+
+        <button id="loginButton">Already have an account? Login</button>
+
+        <p style="text-align:right; margin:10px 0;">
+    <a href="#" id="customerForgotPassword">Forgot Password?</a>
+</p>
+
+        <button id="backToAccounts" style="display:none;">
+            ← Back to accounts
+        </button>
+
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendEmailVerification,
+    sendPasswordResetEmail,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const message = document.getElementById("message");
+
+const accountScreen = document.getElementById("accountScreen");
+const authScreen = document.getElementById("authScreen");
+const savedAccounts = document.getElementById("savedAccounts");
+const addAccountButton = document.getElementById("addAccountButton");
+const backToAccounts = document.getElementById("backToAccounts");
+
+const ACCOUNT_KEY = "tastyHavenSavedAccounts";
+let addingAnotherAccount = false;
+
+function getSavedAccounts() {
+    return JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "[]");
+}
+
+function saveAccount(email) {
+    const accounts = getSavedAccounts();
+
+    if (!accounts.includes(email)) {
+        accounts.push(email);
+    }
+
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));
+}
+
+function showAccountScreen() {
+
+    const accounts = getSavedAccounts();
+
+    savedAccounts.innerHTML = "";
+
+    accounts.forEach(email => {
+
+        const button = document.createElement("button");
+        button.className = "saved-account";
+
+        button.innerHTML = `
+            <span class="account-avatar">
+                ${email.charAt(0).toUpperCase()}
+            </span>
+
+            <span class="account-details">
+                <strong>${email}</strong>
+                <small>Your Tasty Haven account</small>
+            </span>
+
+            <span class="account-arrow">›</span>
+        `;
+
+        button.addEventListener("click", () => {
+
+            if (auth.currentUser?.email === email &&
+                auth.currentUser.emailVerified) {
+
+                window.location.href = "home.html";
+
+            } else {
+
+                accountScreen.style.display = "none";
+                authScreen.style.display = "block";
+
+                emailInput.value = email;
+                passwordInput.focus();
+
+                backToAccounts.style.display = "block";
+
+                message.textContent =
+                    "Enter your password to continue with this account.";
+
+            }
+
+        });
+
+        savedAccounts.appendChild(button);
+
+    });
+
+    accountScreen.style.display = "block";
+    authScreen.style.display = "none";
+    backToAccounts.style.display = "none";
+}
+
+addAccountButton.addEventListener("click", async () => {
+    try {
+        showLoading("Preparing to add another account...");
+
+        addingAnotherAccount = true;
+        await signOut(auth);
+
+        accountScreen.style.display = "none";
+        authScreen.style.display = "block";
+
+        emailInput.value = "";
+        passwordInput.value = "";
+        message.textContent = "";
+
+        backToAccounts.style.display = "block";
+    } catch (error) {
+        message.textContent = error.message;
+    } finally {
+        hideLoading();
+    }
+});
+
+backToAccounts.addEventListener("click", () => {
+
+    showAccountScreen();
+    message.textContent = "";
+
+});
+
+let redirectingToHome = false;
+
+async function checkCustomerLogin() {
+
+    if (redirectingToHome) return;
+
+    const expired = localStorage.getItem("tastyHavenSessionExpired");
+
+    if (expired === "true") {
+
+        message.textContent =
+            "Your session has expired due to 30 days of inactivity. Please log in again.";
+
+        localStorage.removeItem("tastyHavenSessionExpired");
+    }
+
+    const user = auth.currentUser;
+
+    if (user) {
+
+        await user.reload();
+
+        if (user.emailVerified) {
+
+            saveAccount(user.email.toLowerCase());
+
+            redirectingToHome = true;
+
+            window.location.replace("home.html");
+
+            return;
+
+        } else {
+
+            accountScreen.style.display = "none";
+            authScreen.style.display = "block";
+
+            message.textContent =
+                "Please verify your Gmail, then return here.";
+        }
+
+    } else {
+
+        if (addingAnotherAccount) {
+
+            accountScreen.style.display = "none";
+            authScreen.style.display = "block";
+            backToAccounts.style.display = "block";
+
+        } else if (getSavedAccounts().length > 0) {
+
+            showAccountScreen();
+
+        } else {
+
+            accountScreen.style.display = "none";
+            authScreen.style.display = "block";
+        }
+    }
+}
+
+onAuthStateChanged(auth, checkCustomerLogin);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        checkCustomerLogin();
+    }
+});
+
+function validDetails() {
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    if (!email.endsWith("@gmail.com")) {
+        message.textContent = "Please enter a valid Gmail address.";
+        return false;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "Password must contain at least 6 characters.";
+        return false;
+    }
+
+    return true;
+}
+
+// CUSTOMER FORGOT PASSWORD
+document.getElementById("customerForgotPassword").addEventListener("click", async (e) => {
+
+    e.preventDefault();
+
+    const email = emailInput.value.trim().toLowerCase();
+
+    if (!email) {
+        message.textContent = "Enter your Gmail address first.";
+        return;
+    }
+
+    if (!email.endsWith("@gmail.com")) {
+        message.textContent = "Please enter a valid Gmail address.";
+        return;
+    }
+
+    try {
+
+        showLoading("Sending password reset email...");
+
+        await sendPasswordResetEmail(auth, email);
+
+        message.textContent = "Password reset email sent! Check your Gmail inbox.";
+
+    } catch (error) {
+
+        message.textContent = "Could not send reset email: " + error.message;
+
+    } finally {
+
+        hideLoading();
+
+    }
+
+});
+
+document.getElementById("registerButton").addEventListener("click", async () => {
+
+    if (!validDetails()) return;
+
+    try {
+
+        showLoading("Creating your Tasty Haven account...");
+
+        const result = await createUserWithEmailAndPassword(
+            auth,
+            emailInput.value.trim(),
+            passwordInput.value
+        );
+
+        await sendEmailVerification(result.user);
+
+        message.textContent = "Verification email sent! Check your Gmail.";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        hideLoading();
+
+    }
+
+});
+
+document.getElementById("loginButton").addEventListener("click", async () => {
+
+    if (!validDetails()) return;
+
+    try {
+
+        showLoading("Signing you into Tasty Haven...");
+
+        const result = await signInWithEmailAndPassword(
+            auth,
+            emailInput.value.trim().toLowerCase(),
+            passwordInput.value
+        );
+
+        if (result.user.emailVerified) {
+
+    addingAnotherAccount = false;
+
+    saveAccount(result.user.email.toLowerCase());
+
+    window.location.href = "home.html";
+
+        } else {
+
+            await sendEmailVerification(result.user);
+
+            message.textContent =
+                "Please verify your Gmail. Return to this page after verification.";
+
+        }
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        hideLoading();
+
+    }
+
+});
+
+</script>
+
+<script src="loading.js"></script>
+
+</body>
+</html>

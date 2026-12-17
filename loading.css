@@ -1,0 +1,38 @@
+#thLoading {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999999;
+    color: white;
+}
+
+#thLoading.active {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 55px;
+    height: 55px;
+    border: 4px solid #444;
+    border-top: 4px solid #d4af37;
+    border-radius: 50%;
+    animation: thSpin 0.8s linear infinite;
+}
+
+#thLoading p {
+    margin-top: 22px;
+    color: #d4af37;
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+@keyframes thSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}

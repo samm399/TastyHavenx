@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Haven - Book a Table</title>
+
+    <style>
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 15px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #080808, #1c180c, #080808);
+    color: #D8C9A7;
+    font-family: Arial, sans-serif;
+    animation: pageEnter 0.8s ease;
+}
+
+.booking-container {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 38px;
+    background: #D8C9A7;
+    color: #292722;
+    border: 2px solid #d4af37;
+    border-radius: 22px;
+    box-shadow: 0 18px 50px rgba(212, 175, 55, 0.18);
+    animation: cardEnter 0.9s ease both;
+}
+
+h1 {
+    color: #bd593e;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+    animation: headingSlide 0.9s ease;
+}
+
+p {
+    text-align: center;
+    color: #777168;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-top: 21px;
+    margin-bottom: 9px;
+    color: #49443d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #796322;
+    border-radius: 11px;
+    background: #101010;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: #f0cc57;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+    transform: translateY(-2px);
+}
+
+input::placeholder {
+    color: #8d8778;
+}
+
+button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    border: 1px solid #f0cc57;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #b58b20, #e4c45d, #b58b20);
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #f5d875;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(212, 175, 55, 0.25);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#message {
+    margin-top: 22px;
+    padding: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    color: #f0d77e;
+    background: #111;
+    border: 1px solid #69551f;
+    border-radius: 10px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #e0bd55;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+    color: #fff0a8;
+    transform: translateX(4px);
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes headingSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 550px) {
+    .booking-container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+}
+
+    </style>
+
+    <link rel="stylesheet" href="loading.css">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+    <div class="booking-container">
+
+        <h1>Book a Table</h1>
+
+        <p>Reserve your table at Tasty Haven.</p>
+
+        <form id="bookingForm">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                id="customerName"
+                required
+                placeholder="Enter your full name"
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                id="customerPhone"
+                required
+                placeholder="Enter your phone number"
+            >
+
+            <label>Booking Date</label>
+            <input
+                type="date"
+                id="bookingDate"
+                required
+            >
+
+            <label>Booking Time</label>
+            <select id="bookingTime" required>
+                <option value="">Select a time</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+                <option>7:00 PM</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+            </select>
+
+            <label>Number of Guests</label>
+            <select id="guests" required>
+                <option value="">Select guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="7">7 Guests</option>
+                <option value="8">8 Guests</option>
+            </select>
+
+            <button type="submit" id="confirmButton">
+                Confirm Reservation
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <a href="track.html" class="back-link">Track My Reservation</a>
+        
+        <a href="home.html" class="back-link">Back to Home</a>
+
+    </div>
+
+    <script type="module">
+
+        import { db, auth } from "./firebase.js";
+
+        import {
+            collection,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const form = document.getElementById("bookingForm");
+        const message = document.getElementById("message");
+        const button = document.getElementById("confirmButton");
+
+        const dateInput = document.getElementById("bookingDate");
+
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localDate;
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const user = auth.currentUser;
+
+            if (!user || !user.emailVerified) {
+                message.textContent = "Please log in with your verified Gmail first.";
+                return;
+            }
+
+            const name = document.getElementById("customerName").value.trim();
+            const phone = document.getElementById("customerPhone").value.trim();
+            const date = dateInput.value;
+            const time = document.getElementById("bookingTime").value;
+            const guests = Number(document.getElementById("guests").value);
+
+            if (!name || !phone || !date || !time || !guests) {
+                message.textContent = "Please complete all fields.";
+                return;
+            }
+
+            if (date < localDate) {
+                message.textContent = "Please choose a future date.";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+
+            try {
+
+    showLoading("Processing your reservation...");
+
+    const reservationRef = await addDoc(
+                    collection(db, "reservations"),
+                    {
+                        customerUid: user.uid,
+                        customerEmail: user.email,
+                        name: name,
+                        phone: phone,
+                        date: date,
+                        time: time,
+                        guests: guests,
+                        status: "Pending",
+                        createdAt: serverTimestamp()
+                    }
+                );
+
+                message.innerHTML =
+                    "<strong>Reservation submitted successfully!</strong><br>" +
+                    "Your booking code is: " + reservationRef.id +
+                    "<br>Status: Pending";
+
+                form.reset();
+
+            } catch (error) {
+
+                console.error(error);
+                message.textContent =
+                    "Reservation failed. Please try again.";
+
+            } finally {
+
+    hideLoading();
+
+    button.disabled = false;
+    button.textContent = "Confirm Reservation";
+
+}
+
+        });
+
+    </script>
+
+<script src="loading.js"></script>
+
+</body>
+</html>

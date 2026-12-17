@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Haven | Rider Registration</title>
+    <link rel="stylesheet" href="rider.css">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080f1c">
+
+</head>
+
+<body>
+
+    <div class="rider-container">
+
+        <div class="rider-box">
+
+            <h1>TASTY HAVEN</h1>
+            <p class="subtitle">Delivery Partner Portal</p>
+
+            <div class="rider-tabs">
+    <button type="button" id="showRegister">REGISTER</button>
+    <button type="button" id="showLogin">LOGIN</button>
+</div>
+
+            <div id="registerSection">
+                <h2>Become a Delivery Rider</h2>
+                <p>Register to join our delivery team.</p>
+
+                <form id="riderRegisterForm">
+
+                    <input type="text" id="riderName" placeholder="Full Name" required>
+
+                    <input type="email" id="riderEmail" placeholder="Gmail Address" required>
+
+                    <input type="tel" id="riderPhone" placeholder="Phone Number" required>
+
+                    <input type="password" id="riderPassword" placeholder="Create Password" required>
+
+                    <input type="text" id="riderAddress" placeholder="Home Address" required>
+
+                    <select id="riderVehicleType" required>
+    <option value="">Select Vehicle Type</option>
+    <option value="Bicycle">Bicycle</option>
+    <option value="Motorcycle">Motorcycle</option>
+</select>
+
+                    <input type="text" id="bikeNumber" placeholder="Motorcycle Registration Number (if applicable)">
+
+<input
+    type="text"
+    id="riderAccountName"
+    placeholder="Bank Account Name"
+    required
+>
+
+<input
+    type="text"
+    id="riderAccountNumber"
+    placeholder="Bank Account Number"
+    inputmode="numeric"
+    pattern="[0-9]{10}"
+    maxlength="10"
+    required
+>
+
+<select id="riderBank" required>
+    <option value="">Select Your Bank</option>
+    <option value="Access Bank">Access Bank</option>
+    <option value="GTBank">GTBank</option>
+    <option value="First Bank">First Bank</option>
+    <option value="UBA">UBA</option>
+    <option value="Zenith Bank">Zenith Bank</option>
+    <option value="Opay">OPay</option>
+    <option value="Palmpay">PalmPay</option>
+    <option value="Moniepoint">Moniepoint</option>
+    <option value="Fidelity Bank">Fidelity Bank</option>
+    <option value="Union Bank">Union Bank</option>
+    <option value="Sterling Bank">Sterling Bank</option>
+    <option value="Other">Other</option>
+</select>
+
+                    <button type="submit">SUBMIT APPLICATION</button>
+
+                </form>
+
+                <p>Already registered? <a href="#" id="bottomShowLogin">Login</a></p>
+            </div>
+
+            <div id="loginSection" style="display:none;">
+                <h2>Rider Login</h2>
+
+                <form id="riderLoginForm">
+                    <input type="email" id="loginEmail" placeholder="Gmail Address" required>
+
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+
+                    <label style="
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 18px;
+    color: #d4af37;
+    cursor: pointer;
+">
+    <input type="checkbox" id="riderRememberMe" style="width: auto;">
+    Remember Me
+</label>
+
+                    <button type="submit">LOGIN</button>
+                </form>
+
+                <p style="text-align:right; margin:10px 0;">
+    <a href="#" id="riderForgotPassword">Forgot Password?</a>
+</p>
+
+            </div>
+
+            <p id="riderMessage"></p>
+
+            <a href="home.html" class="back-link">← Back to Tasty Haven</a>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="rider.js"></script>
+
+</body>
+</html>
